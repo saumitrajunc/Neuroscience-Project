@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THRIVE Brain Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky unit rail (U2 to U8) over a single reading column of concept cards, each with a live demo. */
+:root{
+  --bg:#F3F7FB; --card:#FFFFFF; --ink:#12263F; --muted:#51647C; --line:#D5E0EC;
+  --blue:#2F7FBE; --blue-soft:#DCEBF7; --amber:#E3A21A; --amber-soft:#FBF0D5; --good:#1F8A5B; --bad:#C0432F;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A2B; --card:#16263C; --ink:#E8F0F8; --muted:#9DB1C8; --line:#2A405B;
+  --blue:#5DAEE6; --blue-soft:#1C3752; --amber:#F2B73A; --amber-soft:#3A3012; --good:#4CC38A; --bad:#EE7A66; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0E1A2B; --card:#16263C; --ink:#E8F0F8; --muted:#9DB1C8; --line:#2A405B;
+  --blue:#5DAEE6; --blue-soft:#1C3752; --amber:#F2B73A; --amber-soft:#3A3012; --good:#4CC38A; --bad:#EE7A66; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+/* rail */
+.rail{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.rail .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.brand{font-family:var(--display);font-weight:800;white-space:nowrap;margin-right:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none}
+.chip:hover{border-color:var(--blue)}
+.prog{margin-left:auto;white-space:nowrap;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog b{color:var(--blue)}
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-size:clamp(36px,7vw,64px);font-weight:800;max-width:14ch}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:60ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .btn{color:#0E1A2B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0E1A2B}}
+/* unit map */
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 0}
+.map a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);display:block;min-width:0}
+.map a:hover{border-color:var(--blue)}
+.map small{display:block;color:var(--muted);font-size:12px}
+.map b{font-family:var(--display);font-size:18px}
+@media(max-width:640px){.map{grid-template-columns:repeat(4,1fr)}}
+/* cards */
+.unit{margin:42px 0 14px;display:flex;align-items:baseline;gap:12px}
+.unit .tag{background:var(--blue);color:#fff;font-family:var(--display);font-weight:800;border-radius:8px;padding:2px 10px}
+:root[data-theme="dark"] .unit .tag{color:#0E1A2B}
+.unit h2{font-size:22px;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 16px}
+.card h3{font-size:26px;font-weight:700}
+.hook{color:var(--muted);margin:6px 0 14px}
+.sci{border-left:4px solid var(--blue);padding:2px 0 2px 14px;margin:0 0 16px}
+.sci b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.demo{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+.demo .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px;display:block}
+.do{background:var(--amber-soft);border-radius:12px;padding:12px 14px}
+.do b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:600}
+.b:hover{border-color:var(--blue)}
+.b.on{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .b.on{color:#0E1A2B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b.on{color:#0E1A2B}}
+.out{min-height:3.2em;margin:8px 0 0}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .5s}
+.bar.a i{background:var(--amber)}
+.barrow{display:grid;grid-template-columns:130px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+svg{max-width:100%;height:auto;display:block}
+.sv-t{fill:var(--muted);font:12px var(--body)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.barrow{grid-template-columns:100px 1fr 36px}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini h4{margin:0 0 6px;font-family:var(--display)}
+.flash{min-height:120px;background:var(--card);border:1px dashed var(--blue);border-radius:12px;padding:16px;font-size:18px}
+.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+/* plan */
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{background:var(--blue-soft);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}
+.chain em{color:var(--muted);font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display)}
+.tw{overflow-x:auto}
+details summary{cursor:pointer;font-family:var(--display);font-size:22px;font-weight:700}
+footer{padding:30px 0 60px;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Units">
+  <div class="wrap">
+    <span class="brand">THRIVE Brain Guide</span>
+    <a class="chip" href="#u2">Unit 2</a><a class="chip" href="#u3">Unit 3</a><a class="chip" href="#u4">Unit 4</a><a class="chip" href="#u5">Unit 5</a><a class="chip" href="#u6">Unit 6</a><a class="chip" href="#u7">Unit 7</a><a class="chip" href="#u8">Unit 8</a><a class="chip" href="#plan">Your plan</a>
+    <span class="prog" aria-live="polite">Tried <b id="pc">0</b> of 11</span>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <h1>Your brain is not broken. It is <span>learning how to learn.</span></h1>
+  <p>Eleven ideas from the neuroscience of learning, each with something you can click, a plain explanation, and one move you can use this week. Built for first-years in THRIVE.</p>
+  <div class="row"><a class="btn" href="#u2">Start exploring</a><a class="btn alt" href="#plan">Jump to my plan</a><a class="btn alt" href="#sources">Source sheet</a></div>
+  <div class="map" style="margin-top:28px" aria-label="Concepts by unit">
+    <a href="#u2"><small>Unit 2</small><b>Plasticity</b></a>
+    <a href="#u3"><small>Unit 3</small><b>Habituation</b></a>
+    <a href="#u4"><small>Unit 4</small><b>Extinction</b></a>
+    <a href="#u5"><small>Unit 5</small><b>Reward</b></a>
+    <a href="#u6"><small>Unit 6</small><b>Transfer</b></a>
+    <a href="#u7"><small>Unit 7</small><b>Memory</b></a>
+    <a href="#u8"><small>Unit 8</small><b>Stress</b></a>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- UNIT 2 -->
+<div class="unit" id="u2"><span class="tag">U2</span><h2>The brain changes with use</h2></div>
+<article class="card" data-c="plast">
+  <h3>Neuroplasticity</h3>
+  <p class="hook">"I am just not a math person" is a prediction about the past, not the future.</p>
+  <div class="sci"><b>The science</b>Connections between neurons strengthen with repeated use and weaken without it. London taxi drivers who memorized the city's streets had a larger posterior hippocampus than controls. Your brain physically reshapes around what you practice.</div>
+  <div class="demo"><span class="lab">Try it: build a pathway</span>
+    <svg viewBox="0 0 400 110" role="img" aria-label="Two neurons joined by a line that thickens with practice"><circle cx="50" cy="55" r="28" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="3"/><circle cx="350" cy="55" r="28" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="3"/><line id="pl-line" x1="78" y1="55" x2="322" y2="55" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/><text class="sv-t" x="50" y="100" text-anchor="middle">Question</text><text class="sv-t" x="350" y="100" text-anchor="middle">Answer</text></svg>
+    <div class="controls"><button class="b on" id="pl-go">Practice once</button><button class="b" id="pl-reset">Reset</button></div>
+    <p class="out" id="pl-out">Reps: 0. A faint trail. Slow and effortful.</p></div>
+  <div class="do"><b>Do this</b>Swap "I can't" for "I can't yet." Then schedule short, repeated practice on the thing you find hard. Reps change the wiring.</div>
+</article>
+
+<!-- UNIT 3 -->
+<div class="unit" id="u3"><span class="tag">U3</span><h2>Learning about repeated events</h2></div>
+<article class="card" data-c="hab">
+  <h3>Habituation and sensitization</h3>
+  <p class="hook">Why the notes you stare at start to feel invisible, and why a bad night makes everything louder.</p>
+  <div class="sci"><b>The science</b>Habituation is a decline in response to a repeated, harmless stimulus. A novel stimulus can restore it (dishabituation). Sensitization is the opposite: heightened arousal makes you react more strongly, even to small things. Both run at once, which is the dual-process idea.</div>
+  <div class="demo"><span class="lab">Try it: your reaction to a phone buzz</span>
+    <div class="bar"><i id="hb-bar" style="width:100%"></i></div>
+    <div class="controls"><button class="b" id="hb-buzz">Buzz again</button><button class="b" id="hb-new">Something new happens</button><button class="b" id="hb-stress">Rough night, no sleep</button><button class="b" id="hb-reset">Reset</button></div>
+    <p class="out" id="hb-out">Response: 100%. The first buzz grabs you.</p></div>
+  <div class="do"><b>Do this</b>Do not reread the same page for an hour. Switch format (draw it, explain it aloud, do problems) to reset attention. Protect sleep, since stress and fatigue sensitize you to every distraction.</div>
+</article>
+
+<!-- UNIT 4 -->
+<div class="unit" id="u4"><span class="tag">U4</span><h2>Classical conditioning</h2></div>
+<article class="card" data-c="ext">
+  <h3>Extinction and spontaneous recovery</h3>
+  <p class="hook">Exam anxiety fades with practice, then returns after a break. That is normal, and it is not failure.</p>
+  <div class="sci"><b>The science</b>Extinction is new learning ("this cue is now safe"), not erasure of the old association. Because the old memory is still there, the response can return after time passes (spontaneous recovery). Repeating extinction makes it stick more.</div>
+  <div class="demo"><span class="lab">Try it: anxiety before exams</span>
+    <svg viewBox="0 0 400 150" id="ex-svg" role="img" aria-label="Line chart of anxiety level across sessions"></svg>
+    <div class="controls"><button class="b on" id="ex-prac">Take a practice exam</button><button class="b" id="ex-break">Take a week off</button><button class="b" id="ex-reset">Reset</button></div>
+    <p class="out" id="ex-out">Anxiety starts high: 100.</p></div>
+  <div class="do"><b>Do this</b>Practice under exam conditions (timed, quiet, closed notes) several times before the real one. If anxiety creeps back after a break, do another round. Avoiding the feared situation keeps the old fear intact.</div>
+</article>
+
+<!-- UNIT 5 -->
+<div class="unit" id="u5"><span class="tag">U5</span><h2>Reward, habits and surprise</h2></div>
+<article class="card" data-c="sched">
+  <h3>Reinforcement schedules</h3>
+  <p class="hook">Why your phone is stickier than your textbook.</p>
+  <div class="sci"><b>The science</b>Rewards that arrive unpredictably (variable ratio) produce steady, hard-to-extinguish responding. Slot machines and social feeds use this. Predictable rewards (fixed ratio) teach cleanly but feel less compelling.</div>
+  <div class="demo"><span class="lab">Try it: tap both for a minute</span>
+    <div class="two">
+      <div class="mini"><h4>Study block (fixed)</h4><button class="b" id="sc-s">Do a problem</button><p class="out" id="sc-so">Reward after every 5th problem.</p></div>
+      <div class="mini"><h4>Phone check (variable)</h4><button class="b" id="sc-p">Check phone</button><p class="out" id="sc-po">Sometimes there is something new. Sometimes not.</p></div>
+    </div></div>
+  <div class="do"><b>Do this</b>Attach your own fixed reward to study (5 problems, then a walk). Move the phone out of the room, because the unpredictable pay-off is what keeps you checking.</div>
+</article>
+
+<article class="card" data-c="pe">
+  <h3>Prediction error</h3>
+  <p class="hook">You learn most when reality disagrees with you.</p>
+  <div class="sci"><b>The science</b>Dopamine neurons signal the gap between what you expected and what happened. Learning is driven by that gap. When an outcome is fully predicted, there is little to learn. Confident mistakes carry the largest signal.</div>
+  <div class="demo"><span class="lab">Try it: predict first</span>
+    <p style="margin:0 0 8px"><b>Which study habit gives the best long-term memory?</b></p>
+    <div class="controls" id="pe-conf"><span style="align-self:center;font-size:14px;color:var(--muted)">How sure are you?</span><button class="b" data-v="1">Guessing</button><button class="b on" data-v="2">Pretty sure</button><button class="b" data-v="3">Certain</button></div>
+    <div class="controls" id="pe-opts"><button class="b" data-o="a">Reread notes</button><button class="b" data-o="b">Highlight</button><button class="b" data-o="c">Close notes and quiz yourself</button><button class="b" data-o="d">Recopy notes</button></div>
+    <p class="out" id="pe-out"></p></div>
+  <div class="do"><b>Do this</b>Before you check an answer or flip a card, commit to a guess. Wrong guesses are not wasted, since they create the error signal that teaches you.</div>
+</article>
+
+<!-- UNIT 6 -->
+<div class="unit" id="u6"><span class="tag">U6</span><h2>Generalization and discrimination</h2></div>
+<article class="card" data-c="gen">
+  <h3>Generalization and discrimination</h3>
+  <p class="hook">Why you aced the homework and still blanked on the exam question.</p>
+  <div class="sci"><b>The science</b>Generalization is responding to new stimuli that resemble what you learned. Discrimination is learning which differences matter. If you practice one narrow version, learning stays tied to its surface features. Varied examples help you extract the underlying concept.</div>
+  <div class="demo"><span class="lab">Try it: how did you practice?</span>
+    <div class="controls"><button class="b on" id="gn-a">20 problems of one type</button><button class="b" id="gn-b">20 mixed problem types</button></div>
+    <div class="barrow"><span>Same-looking problem</span><div class="bar"><i id="gn-1" style="width:90%"></i></div><b id="gn-1v">90</b></div>
+    <div class="barrow"><span>New twist on exam</span><div class="bar a"><i id="gn-2" style="width:35%"></i></div><b id="gn-2v">35</b></div>
+    <p class="note">Illustrative values to show the pattern, not measured data.</p></div>
+  <div class="do"><b>Do this</b>Interleave. Mix problem types in one session, and ask "what makes this one different from the last?" every time.</div>
+</article>
+
+<!-- UNIT 7 -->
+<div class="unit" id="u7"><span class="tag">U7</span><h2>Memory: encode, consolidate, retrieve</h2></div>
+<article class="card" data-c="enc">
+  <h3>Encoding (and episodic vs. semantic memory)</h3>
+  <p class="hook">Meeting 40 new people in a week and remembering none of their names.</p>
+  <div class="sci"><b>The science</b>How deeply you process information at encoding predicts how well you retrieve it. Meaning beats repetition. Episodic memory holds events (the moment you met Priya). Semantic memory holds general facts (Charlotte is in North Carolina). Linking the two builds more routes back to the memory.</div>
+  <div class="demo"><span class="lab">Try it: remember "Priya, from Charlotte, climbs"</span>
+    <div class="controls" id="en-b"><button class="b on" data-k="0">Repeat it</button><button class="b" data-k="1">Link a sound</button><button class="b" data-k="2">Tie it to a story</button></div>
+    <div class="barrow"><span>Depth of encoding</span><div class="bar"><i id="en-bar" style="width:20%"></i></div><b id="en-v">20</b></div>
+    <p class="out" id="en-out"></p></div>
+  <div class="do"><b>Do this</b>Explain ideas in your own words and connect them to something you already know. For names, add one personal detail and use the name in conversation.</div>
+</article>
+
+<article class="card" data-c="sleep">
+  <h3>Consolidation and sleep</h3>
+  <p class="hook">The all-nighter feels productive. Your hippocampus disagrees.</p>
+  <div class="sci"><b>The science</b>New memories are fragile at first. Consolidation stabilizes them over hours to days, and sleep plays an active part by replaying and reorganizing what you learned. Cutting sleep after studying and before the test weakens both consolidation and next-day attention.</div>
+  <div class="demo"><span class="lab">Try it: the night before the exam</span>
+    <div class="controls" id="sl-b"><button class="b on" data-k="0">Study until 4 a.m.</button><button class="b" data-k="1">Stop at midnight, sleep 8 hours</button></div>
+    <div class="barrow"><span>Memory stability</span><div class="bar"><i id="sl-1" style="width:45%"></i></div><b id="sl-1v">45</b></div>
+    <div class="barrow"><span>Focus in the exam</span><div class="bar a"><i id="sl-2" style="width:35%"></i></div><b id="sl-2v">35</b></div>
+    <p class="note">Illustration of the direction of effects, not measured data.</p></div>
+  <div class="do"><b>Do this</b>Spread study over several days, and treat sleep as part of studying. Review the hardest material right before bed.</div>
+</article>
+
+<article class="card" data-c="ret">
+  <h3>Retrieval and reconsolidation</h3>
+  <p class="hook">Testing yourself feels harder than rereading, and works far better.</p>
+  <div class="sci"><b>The science</b>Retrieving a memory reactivates it and makes it temporarily malleable. It is then stored again (reconsolidation), usually stronger and updated with new context. Retrieval is therefore a learning event, not just a check.</div>
+  <div class="demo"><span class="lab">Try it: flashcards for this site</span>
+    <div class="flash" id="rt-card"></div>
+    <div class="controls"><button class="b on" id="rt-show">I tried to recall. Show answer</button><button class="b" id="rt-next" hidden>Next card</button></div>
+    <p class="note" id="rt-n">Say your answer out loud before you reveal.</p></div>
+  <div class="do"><b>Do this</b>Close the notebook and write everything you remember. Then check. Space it: day 1, day 3, day 7.</div>
+</article>
+
+<!-- UNIT 8 -->
+<div class="unit" id="u8"><span class="tag">U8</span><h2>Attention, emotion and stress</h2></div>
+<article class="card" data-c="aro">
+  <h3>Arousal, stress and the amygdala</h3>
+  <p class="hook">A little nerves helps. A lot of nerves hijacks you.</p>
+  <div class="sci"><b>The science</b>Performance follows an inverted U with arousal. Moderate arousal sharpens attention, and the basolateral amygdala (BLA) boosts consolidation of emotionally meaningful events. Very high stress hormone levels impair prefrontal function and retrieval, which is why you can blank on what you know.</div>
+  <div class="demo"><span class="lab">Try it: slide your arousal</span>
+    <svg viewBox="0 0 400 150" role="img" aria-label="Inverted U curve of performance versus arousal"><path id="ar-path" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="30" y1="130" x2="380" y2="130" stroke="var(--line)"/><circle id="ar-dot" r="9" fill="var(--amber)" stroke="var(--ink)" stroke-width="2"/><text class="sv-t" x="30" y="147">Low arousal</text><text class="sv-t" x="380" y="147" text-anchor="end">High arousal</text></svg>
+    <input type="range" id="ar-in" min="0" max="100" value="15" style="width:100%" aria-label="Arousal level">
+    <p class="out" id="ar-out"></p></div>
+  <div class="do"><b>Do this</b>If you are flat, move or change tasks. If you are overwhelmed, slow your breathing (long exhales), then start with the easiest question to get traction. Connect material to why it matters to you.</div>
+</article>
+
+<article class="card" data-c="lh">
+  <h3>Learned helplessness vs. active coping</h3>
+  <p class="hook">The first bad grade is information, not a verdict.</p>
+  <div class="sci"><b>The science</b>After repeated uncontrollable bad outcomes, animals and people can stop trying even when control becomes possible (learned helplessness). Detecting control engages the prefrontal cortex, which dampens the stress response and supports active coping. Avoidance relieves anxiety now, but blocks you from learning that things can change.</div>
+  <div class="demo"><span class="lab">Try it: you bombed the first chem midterm</span>
+    <div class="controls" id="lh-b"><button class="b" data-k="a">"I am just not a chem person."</button><button class="b" data-k="b">Go to office hours, change how I study.</button><button class="b" data-k="c">Stop thinking about chem until finals.</button></div>
+    <p class="out" id="lh-out"></p></div>
+  <div class="do"><b>Do this</b>After a setback, name one thing you can control (study method, timing, asking for help) and change it this week.</div>
+</article>
+
+<!-- PLAN -->
+<div class="unit" id="plan"><span class="tag">Plan</span><h2>Put it together</h2></div>
+<article class="card plan">
+  <h3>Build your week</h3>
+  <p class="hook">Pick what you will actually do. Each choice shows the science behind it.</p>
+  <div id="pl-list"></div>
+  <h4 style="font-family:var(--display);margin:16px 0 4px">Your plan</h4>
+  <div id="pl-sum" class="out">Select at least one habit above.</div>
+  <h4 style="font-family:var(--display);margin:18px 0 4px">How the ideas connect</h4>
+  <div class="chain"><span>Stress</span><em>shapes</em><span>Arousal</span><em>sets</em><span>Attention</span><em>drives</em><span>Encoding</span><em>stabilized by</em><span>Sleep</span><em>strengthened by</em><span>Retrieval</span></div>
+  <div class="chain"><span>Bad grade</span><em>+ avoidance</em><span>No new learning</span><em>so</em><span>Helplessness</span><em>unless</em><span>Active coping</span></div>
+  <div class="chain"><span>Prediction error</span><em>+ varied practice</em><span>Better transfer</span><em>+ reps</em><span>Plasticity</span></div>
+</article>
+
+<details class="card" id="sources">
+  <summary>Source sheet: concepts, units and references</summary>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Concept</th><th>Unit</th><th>Shown as</th><th>Sources</th></tr></thead>
+    <tbody id="src"></tbody></table></div>
+</details>
+</main>
+<footer class="wrap">Made for THRIVE first-years. Concepts follow NSCI 222. The demos use illustrative values to show direction of effects, not measured data.</footer>
+
+<script>
+(function(){
+var seen={};
+function tried(k){ if(!seen[k]){seen[k]=1;document.getElementById('pc').textContent=Object.keys(seen).length;} }
+function $(i){return document.getElementById(i);}
+function setOn(group,btn){[].forEach.call(group.querySelectorAll('.b'),function(b){b.classList.remove('on')});btn.classList.add('on');}
+
+/* plasticity */
+var reps=0;
+function plUp(){var l=$('pl-line');l.setAttribute('stroke-width',Math.min(2+reps*1.6,18));
+  $('pl-out').textContent='Reps: '+reps+'. '+(reps<3?'A faint trail. Slow and effortful.':reps<7?'A worn path. Getting faster.':'A highway. Fast and automatic.');}
+$('pl-go').onclick=function(){reps++;plUp();tried('plast');};
+$('pl-reset').onclick=function(){reps=0;plUp();};
+
+/* habituation */
+var hr=100;
+function hbUp(m){$('hb-bar').style.width=hr+'%';$('hb-out').textContent='Response: '+Math.round(hr)+'%. '+m;}
+$('hb-buzz').onclick=function(){hr=Math.max(6,hr*0.65);hbUp(hr<30?'Habituated. You barely notice it now.':'Fading with each repeat.');tried('hab');};
+$('hb-new').onclick=function(){hr=Math.min(100,hr+45);hbUp('Dishabituation: something novel restored your response.');tried('hab');};
+$('hb-stress').onclick=function(){hr=Math.min(100,hr+30);hbUp('Sensitization: arousal is high, so even a familiar buzz hits harder.');tried('hab');};
+$('hb-reset').onclick=function(){hr=100;hbUp('The first buzz grabs you.');};
+
+/* extinction */
+var ev=[100];
+function exDraw(){var s=$('ex-svg'),n=Math.max(ev.length,2),h='<line x1="30" y1="120" x2="390" y2="120" stroke="var(--line)"/><text class="sv-t" x="4" y="24">100</text><text class="sv-t" x="10" y="122">0</text>';
+  var pts=ev.map(function(v,i){return (40+i*(340/9))+','+(120-v*0.95);});
+  h+='<polyline fill="none" stroke="var(--blue)" stroke-width="3" points="'+pts.join(' ')+'"/>';
+  ev.forEach(function(v,i){var x=40+i*(340/9),y=120-v*0.95;h+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--amber)" stroke="var(--ink)"/>';});
+  s.innerHTML=h;}
+function exAdd(v,msg){if(ev.length>=10){$('ex-out').textContent='Chart is full. Press Reset to try another path.';return;}ev.push(v);exDraw();$('ex-out').textContent=msg;tried('ext');}
+$('ex-prac').onclick=function(){var l=ev[ev.length-1];exAdd(Math.max(4,Math.round(l*0.6)),'Anxiety drops: '+Math.max(4,Math.round(l*0.6))+'. The brain is learning "this cue is safe".');};
+$('ex-break').onclick=function(){var l=ev[ev.length-1],v=Math.min(100,Math.round(l+(100-l)*0.35));exAdd(v,'Spontaneous recovery: anxiety bounces back to '+v+'. The old association was never erased. Practice again.');};
+$('ex-reset').onclick=function(){ev=[100];exDraw();$('ex-out').textContent='Anxiety starts high: 100.';};
+exDraw();
+
+/* schedules */
+var sn=0,sr=0,pn=0,pr=0,pdry=0;
+$('sc-s').onclick=function(){sn++;if(sn%5===0){sr++;}$('sc-so').textContent='Problems: '+sn+'. Rewards: '+sr+'. '+(sn%5===0?'Reward! Take your break.':(5-sn%5)+' more until your reward.');tried('sched');};
+$('sc-p').onclick=function(){pn++;if(Math.random()<0.3){pr++;pdry=0;}else{pdry++;}
+  $('sc-po').textContent='Checks: '+pn+'. Rewards: '+pr+'. '+(pdry===0?'Something new! That hit feels great.':'Nothing. ('+pdry+' in a row.) Just one more check?');tried('sched');};
+
+/* prediction error */
+var conf=2;
+[].forEach.call($('pe-conf').querySelectorAll('[data-v]'),function(b){b.onclick=function(){conf=+b.dataset.v;setOn($('pe-conf'),b);};});
+[].forEach.call($('pe-opts').querySelectorAll('[data-o]'),function(b){b.onclick=function(){
+  var ok=b.dataset.o==='c',o=$('pe-out'),c=['','guessing','pretty sure','certain'][conf];
+  if(ok){o.innerHTML='<span class="good">Correct.</span> Retrieval practice wins in the research. You were '+c+(conf==3?', so little surprise, but the memory is now confirmed.':', and the match reinforces what you expected.');}
+  else{o.innerHTML='<span class="bad">Not quite.</span> The best answer is quizzing yourself. You were '+c+(conf==3?', so this is a big prediction error, the strongest teaching signal. Notice that it stings a little, then it sticks.':conf==2?', so a moderate prediction error. Your brain will update.':', so a small error. Still useful: you now have something to anchor the right answer to.');}
+  tried('pe');};});
+
+/* generalization */
+[['gn-a',90,35],['gn-b',70,80]].forEach(function(d){$(d[0]).onclick=function(){
+  setOn($(d[0]).parentNode,$(d[0]));$('gn-1').style.width=d[1]+'%';$('gn-1v').textContent=d[1];$('gn-2').style.width=d[2]+'%';$('gn-2v').textContent=d[2];tried('gen');};});
+
+/* encoding */
+var encD=[{v:20,t:'Shallow rehearsal. It feels fluent, but there are few retrieval routes. Tomorrow you will likely have "Pri... something".'},{v:55,t:'Sound link: "Pree-ya, like free-ya, she is free to climb." More routes in, but still surface level.'},{v:90,t:'Meaning link: picture Priya on a Charlotte climbing wall, then ask her about it. Episodic detail plus semantic facts equals many routes back.'}];
+function enc(k){$('en-bar').style.width=encD[k].v+'%';$('en-v').textContent=encD[k].v;$('en-out').textContent=encD[k].t;}
+[].forEach.call($('en-b').querySelectorAll('[data-k]'),function(b){b.onclick=function(){setOn($('en-b'),b);enc(+b.dataset.k);tried('enc');};});enc(0);
+
+/* sleep */
+var slD=[[45,35,'Studying all night squeezes out sleep, so consolidation is cut short and focus drops. You feel prepared and recall less than you expect.'],[80,85,'Sleep replays and stabilizes the day\'s learning, and you arrive rested. Fewer hours studied, better memory.']];
+function sl(k){var d=slD[k];$('sl-1').style.width=d[0]+'%';$('sl-1v').textContent=d[0];$('sl-2').style.width=d[1]+'%';$('sl-2v').textContent=d[1];}
+[].forEach.call($('sl-b').querySelectorAll('[data-k]'),function(b){b.onclick=function(){setOn($('sl-b'),b);sl(+b.dataset.k);tried('sleep');};});
+
+/* retrieval flashcards */
+var cards=[['What is the difference between extinction and forgetting?','Extinction is new learning that suppresses an old response, so it can return. Forgetting is loss or interference of the memory itself.'],['Why does retrieving a memory help it last?','Retrieval reactivates it and makes it briefly malleable. It is stored again (reconsolidation), often stronger and updated.'],['Episodic vs. semantic memory?','Episodic: specific events you experienced, with when and where. Semantic: general facts without the source.'],['Why does varied practice help on exams?','It builds generalization to new problems and teaches you which differences matter (discrimination).']];
+var ci=0;
+function card(){$('rt-card').textContent=cards[ci][0];$('rt-show').hidden=false;$('rt-next').hidden=true;$('rt-n').textContent='Say your answer out loud before you reveal.';}
+$('rt-show').onclick=function(){$('rt-card').textContent=cards[ci][1];$('rt-show').hidden=true;$('rt-next').hidden=false;$('rt-n').textContent='Right or wrong, the retrieval attempt already did its work.';tried('ret');};
+$('rt-next').onclick=function(){ci=(ci+1)%cards.length;card();};card();
+
+/* arousal */
+(function(){var d='';for(var x=0;x<=100;x+=4){var p=1-Math.pow((x-50)/50,2),X=30+x*3.5,Y=125-p*100;d+=(x?'L':'M')+X+' '+Y+' ';}$('ar-path').setAttribute('d',d);
+function upd(){var x=+$('ar-in').value,p=1-Math.pow((x-50)/50,2);$('ar-dot').setAttribute('cx',30+x*3.5);$('ar-dot').setAttribute('cy',125-p*100);
+  $('ar-out').innerHTML=x<28?'<b>Under-aroused.</b> Attention drifts. Stand up, change tasks, or study with a friend.':x<=72?'<b>Sweet spot.</b> Alert but calm. Attention and the BLA are helping you encode what matters.':'<b>Over-aroused.</b> Stress hormones are loading up and prefrontal control drops. Slow your exhale and start with the easiest question.';}
+$('ar-in').oninput=function(){upd();tried('aro');};upd();})();
+
+/* helplessness */
+var lhT={a:'<span class="bad">Helplessness pattern.</span> One uncontrollable outcome becomes "nothing I do matters", so you stop trying and never find out if changes would work.',b:'<span class="good">Active coping.</span> You are testing whether the outcome is controllable. Detecting control engages the prefrontal cortex and lowers the stress response.',c:'<span class="bad">Avoidance.</span> It relieves anxiety, which rewards it, but it prevents extinction: you never learn that chem is manageable.'};
+[].forEach.call($('lh-b').querySelectorAll('[data-k]'),function(b){b.onclick=function(){setOn($('lh-b'),b);$('lh-out').innerHTML=lhT[b.dataset.k];tried('lh');};});
+
+/* plan */
+var habits=[['Quiz myself instead of rereading','Retrieval and reconsolidation (U7)'],['Space sessions across days','Consolidation and forgetting curves (U7)'],['Protect 7 to 9 hours of sleep before exams','Consolidation (U7) and arousal (U8)'],['Mix problem types in each session','Generalization and discrimination (U6)'],['Guess before checking answers','Prediction error (U5)'],['Pair study blocks with a fixed reward, phone away','Reinforcement schedules (U5)'],['Take timed practice exams','Extinction of exam anxiety (U4)'],['Switch format every 30 minutes','Habituation (U3)'],['Go to office hours after a bad grade','Active coping over helplessness (U8)'],['Treat hard topics as "not yet"','Neuroplasticity (U2)']];
+var L=$('pl-list');habits.forEach(function(h,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" id="hb'+i+'"><span><b>'+h[0]+'</b><br><span style="color:var(--muted);font-size:14px">Because: '+h[1]+'</span></span>';L.appendChild(l);l.querySelector('input').onchange=sum;});
+function sum(){var s=habits.filter(function(h,i){return $('hb'+i).checked;});$('pl-sum').innerHTML=s.length?('<ol style="margin:0;padding-left:20px">'+s.map(function(h){return '<li>'+h[0]+' <span style="color:var(--muted)">('+h[1]+')</span></li>';}).join('')+'</ol>'):'Select at least one habit above.';}
+
+/* sources */
+var src=[['Neuroplasticity','2','Pathway that thickens with reps','Unit 2 Lecture Slides; Maguire et al. (2000), PNAS, London taxi drivers'],
+['Habituation and sensitization','3','Fading buzz response; dishabituation and sensitization buttons','Unit 3 Lecture Slides; Groves & Thompson (1970), dual-process theory'],
+['Extinction and spontaneous recovery','4','Anxiety curve across practice exams and breaks','Unit 4 Lecture Slides; Bouton (2004), Learning & Memory'],
+['Reinforcement schedules','5','Fixed ratio study vs. variable ratio phone','Unit 5 Lecture Slides; Ferster & Skinner (1957)'],
+['Prediction error','5','Confidence-weighted guess before reveal','Unit 5 Lecture Slides; Schultz, Dayan & Montague (1997), Science'],
+['Generalization and discrimination','6','Narrow vs. varied practice and transfer','Unit 6 Lecture Slides; Shepard (1987), Science'],
+['Encoding; episodic vs. semantic memory','7','Name-learning depth ladder','Unit 7 Lecture Slides; Craik & Lockhart (1972)'],
+['Consolidation and sleep','7','All-nighter vs. sleep comparison','Unit 7 Lecture Slides; Walker & Stickgold (2006), Annu Rev Psychol'],
+['Retrieval and reconsolidation','7','Flashcards that require recall first','Unit 7 Lecture Slides; Nader, Schafe & LeDoux (2000), Nature; Roediger & Karpicke (2006)'],
+['Arousal, stress and BLA','8','Inverted-U slider','Unit 8 Lecture Slides; Yerkes & Dodson (1908); McGaugh (2004), Annu Rev Neurosci'],
+['Learned helplessness vs. active coping; PFC','8','Branching bad-grade scenario','Unit 8 Lecture Slides; Maier & Seligman (2016), Psychol Rev']];
+$('src').innerHTML=src.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('');
+})();
+</script>
+</body>
+</html>
