@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#f5f0e7">
 <title>The First-Year Playbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study guide, editorial and warm
-   IDEA a printed field guide: a cover, then one chapter per unit, each its own tab
-   PICTURE the cover poster on Start; in chapters, each concept's live demo
-   COLOUR paper ground, ink, wine lead, forest green support, gold accent
-   TYPE Playfair Display + DM Sans, DM Mono for small labels
-   LAYOUT sticky header with tab strip; one panel at a time, 1120px max, single column on phone */
+   IDEA a printed field guide: a cover, then one chapter per unit, each its own tab
+   PICTURE the cover poster on Start; in chapters, each concept's live demo
+   COLOUR paper ground, ink, wine lead, forest green support, gold accent
+   TYPE Playfair Display + DM Sans, DM Mono for small labels
+   LAYOUT sticky header with tab strip; one panel at a time, 1120px max, single column on phone */
 :root{color-scheme:light;--paper:#f5f0e7;--paper2:#ebe3d6;--ink:#24251f;--muted:#64665d;--line:#d7cdbd;--wine:#7b263b;--wine2:#f3e4e6;--green:#315c48;--green2:#e2ebe3;--gold:#c38b3c;--gold2:#e7c58c;--white:#fffdf8;--shadow:0 18px 50px rgba(47,38,28,.08);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:130px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 a{color:inherit}
@@ -45,7 +45,7 @@ h1,h2,h3,h4,p{margin-top:0}
 .panel{animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* cover */
-.hero{padding:56px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero{padding:56px max(21px,env(safe-area-inset-right,0px)) 48px max(21px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .lede{font:500 13px var(--mono);color:var(--wine)}
 h1{font:800 clamp(44px,6.6vw,80px)/1 var(--serif);letter-spacing:-.04em;margin:16px 0 20px}
 h1 em{color:var(--wine);font-style:normal}
@@ -229,229 +229,258 @@ th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);vertical-
 th{font:500 12px var(--mono);color:var(--wine)}
 td a{color:var(--green)}
 .srcnote{font-size:13px;color:var(--muted);margin-top:14px}
+/* chapter field exercises */
+.workshop{background:var(--green);color:#f8f3e9;padding:28px 32px;margin:28px 0 42px}
+.workshop-head{display:flex;justify-content:space-between;align-items:start;gap:20px;border-bottom:1px solid #ffffff55;padding-bottom:18px;margin-bottom:20px}
+.workshop .label{color:var(--gold2)}
+.workshop h3{font:700 30px/1.15 var(--serif);margin:4px 0 8px}
+.workshop-head p{margin:0;color:#e1e9df;max-width:62ch;font-size:15px}
+.workshop-count{white-space:nowrap;font:12px var(--mono);color:var(--gold2)}
+.lab-card{background:var(--white);color:var(--ink);padding:24px;max-width:760px}
+.lab-card .lab-step{font:500 12px var(--mono);color:var(--wine);margin-bottom:10px}
+.lab-card h4{font:700 23px/1.25 var(--serif);margin:0 0 8px}
+.lab-card p{margin:0 0 14px;font-size:15px}
+.lab-options{display:grid;gap:8px}
+.lab-option{background:var(--paper);border:1px solid var(--line);padding:11px 14px;text-align:left;color:var(--ink);min-height:46px}
+.lab-option:hover:not(:disabled){border-color:var(--green)}
+.lab-option:disabled{cursor:default;opacity:1}
+.lab-option.correct{background:var(--green2);border-color:var(--green)}
+.lab-option.incorrect{background:var(--wine2);border-color:var(--wine)}
+.lab-feedback{border-left:3px solid var(--green);padding:9px 12px;margin:16px 0;background:var(--green2);font-size:14px}
+.lab-next{margin-top:10px}
+.lab-note{width:100%;min-height:82px;resize:vertical;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px 12px;font:15px/1.5 var(--sans)}
+.lab-card label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.lab-saved{margin-top:10px;color:var(--green);font-weight:700}
+.field-notes{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.field-notes h4{font:700 20px var(--serif);margin-bottom:6px}
+.field-notes li{margin:5px 0}
 footer{padding:28px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font:12px var(--mono)}
 .reset{border:0;background:none;text-decoration:underline;color:var(--wine);font:12px var(--mono);padding:0}
 @media(max-width:860px){.hero{grid-template-columns:1fr .8fr;gap:22px}.profile{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.concept{grid-template-columns:1fr}.intro{border-right:0;border-bottom:1px solid var(--line)}.head{grid-template-columns:1fr;gap:6px}}
-@media(max-width:620px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.wordmark{font-size:15px}.progress-track{display:none}.hero{padding:36px 0;grid-template-columns:1fr}.hero-art{min-height:330px}.poster{width:260px}.hero-copy{font-size:16px}.section{padding:40px 0}.profile{padding:22px}.tiles{gap:8px}.tile{min-height:150px;padding:14px}.tile strong{font-size:19px}.banner{grid-template-columns:1fr;gap:6px;padding-top:36px}.banner .big{font-size:64px}.intro,.body{padding:20px}.two,.opts,.qopts{grid-template-columns:1fr}.planbox{padding:24px 18px}.quiz{padding:20px}.pager button{min-width:0;flex:1}table{min-width:720px}}
+@media(max-width:620px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.wordmark{font-size:15px}.progress-track{display:none}.hero{padding:36px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px));grid-template-columns:1fr}.hero-art{min-height:330px}.poster{width:260px}.hero-copy{font-size:16px}.section{padding:40px 0}.profile{padding:22px}.tiles{gap:8px}.tile{min-height:150px;padding:14px}.tile strong{font-size:19px}.banner{grid-template-columns:1fr;gap:6px;padding-top:36px}.banner .big{font-size:64px}.intro,.body{padding:20px}.two,.opts,.qopts{grid-template-columns:1fr}.planbox{padding:24px 18px}.quiz{padding:20px}.workshop{padding:20px 16px}.workshop-head{display:block}.workshop-count{display:block;margin-top:10px}.lab-card{padding:18px}.pager button{min-width:0;flex:1}table{min-width:720px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.drawn{stroke-dasharray:none!important}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="nav wrap">
-    <button class="wordmark" data-go="start">THE FIRST-YEAR <span>PLAYBOOK</span></button>
-    <div class="progress-mini" aria-live="polite"><span class="progress-track"><i id="progressFill"></i></span><span id="progressText">0 / 13 explored</span></div>
-  </div>
-  <div class="wrap"><div class="tabs" role="tablist" aria-label="Playbook sections" id="tabs"></div></div>
+  <div class="nav wrap">
+    <button class="wordmark" data-go="start">THE FIRST-YEAR <span>PLAYBOOK</span></button>
+    <div class="progress-mini" aria-live="polite"><span class="progress-track"><i id="progressFill"></i></span><span id="progressText">0 / 17 explored</span></div>
+  </div>
+  <div class="wrap"><div class="tabs" role="tablist" aria-label="Playbook sections" id="tabs"></div></div>
 </div>
 
 <main id="main">
 
 <!-- START -->
 <section class="panel" id="p-start" role="tabpanel" aria-labelledby="t-start">
-  <header class="hero wrap">
-    <div>
-      <div class="lede">A THRIVE field guide · UNC–Chapel Hill</div>
-      <h1>Your first year is a lot. <em>Your brain has a playbook.</em></h1>
-      <p class="hero-copy">A practical guide to the science behind habits, studying, memory and stress. Less "try harder." More "here's what's happening, and what you can do about it."</p>
-      <div class="actions"><a class="btn" href="#checkin">Start with a quick check-in</a><button class="btn ghost" data-go="u5">Open Chapter 1</button></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="poster">
-        <svg viewBox="0 0 380 475" preserveAspectRatio="xMidYMid slice">
-          <g fill="none" stroke="#f8efe3" stroke-opacity=".28"><circle cx="190" cy="300" r="170"/><circle cx="190" cy="300" r="120"/><circle cx="190" cy="300" r="70"/></g>
-          <g stroke="#e7c58c" stroke-opacity=".55" stroke-width="1.5"><path d="M90 330 L170 270 L250 320 L300 250 M170 270 L200 190 M250 320 L230 400 M90 330 L130 410"/></g>
-          <g fill="#e7c58c"><circle cx="90" cy="330" r="6"/><circle cx="170" cy="270" r="9"/><circle cx="250" cy="320" r="7"/><circle cx="300" cy="250" r="5"/><circle cx="200" cy="190" r="5"/><circle cx="230" cy="400" r="5"/><circle cx="130" cy="410" r="4"/></g>
-        </svg>
-        <div class="poster-top"><span>THRIVE · STUDENT EDITION</span><span>VOL. 01</span></div>
-        <div class="poster-title">THE<br>FIRST-YEAR<br><span>PLAYBOOK.</span></div>
-        <div class="poster-bottom"><span>LEARN YOUR BRAIN</span><span>UNC · 2026</span></div>
-      </div>
-      <div class="sticker">LESS<br>CRAMMING.<br>MORE<br>LEARNING.</div>
-    </div>
-  </header>
-  <div class="wrap"><div class="strip"><div><b>4</b> course units · <b>10</b> concepts · <b>12</b> interactive visuals</div><div>Real campus moments, science-based moves</div><div>Made for THRIVE first-years</div></div></div>
+  <header class="hero wrap">
+    <div>
+      <div class="lede">A THRIVE field guide · UNC–Chapel Hill</div>
+      <h1>Your first year is a lot. <em>Your brain has a playbook.</em></h1>
+      <p class="hero-copy">A practical guide to the science behind habits, studying, memory and stress. Less "try harder." More "here's what's happening, and what you can do about it."</p>
+      <div class="actions"><a class="btn" href="#checkin">Start with a quick check-in</a><button class="btn ghost" data-go="u5">Open Chapter 1</button></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="poster">
+        <svg viewBox="0 0 380 475" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#f8efe3" stroke-opacity=".28"><circle cx="190" cy="300" r="170"/><circle cx="190" cy="300" r="120"/><circle cx="190" cy="300" r="70"/></g>
+          <g stroke="#e7c58c" stroke-opacity=".55" stroke-width="1.5"><path d="M90 330 L170 270 L250 320 L300 250 M170 270 L200 190 M250 320 L230 400 M90 330 L130 410"/></g>
+          <g fill="#e7c58c"><circle cx="90" cy="330" r="6"/><circle cx="170" cy="270" r="9"/><circle cx="250" cy="320" r="7"/><circle cx="300" cy="250" r="5"/><circle cx="200" cy="190" r="5"/><circle cx="230" cy="400" r="5"/><circle cx="130" cy="410" r="4"/></g>
+        </svg>
+        <div class="poster-top"><span>THRIVE · STUDENT EDITION</span><span>VOL. 01</span></div>
+        <div class="poster-title">THE<br>FIRST-YEAR<br><span>PLAYBOOK.</span></div>
+        <div class="poster-bottom"><span>LEARN YOUR BRAIN</span><span>UNC · 2026</span></div>
+      </div>
+      <div class="sticker">LESS<br>CRAMMING.<br>MORE<br>LEARNING.</div>
+    </div>
+  </header>
+  <div class="wrap"><div class="strip"><div><b>4</b> course units · <b>10</b> concept cards · <b>4</b> field exercises</div><div>Real campus moments, science-based moves</div><div>Made for THRIVE first-years</div></div></div>
 
-  <section class="section wrap" id="checkin">
-    <div class="head"><div class="kicker">Start with you</div><div><h2>Your habits are data. Let's use them.</h2><p>Pick what sounds most like your semester so far. There are no "good student" answers here, and you can change them any time.</p></div></div>
-    <div class="profile">
-      <div>
-        <div class="lede" style="color:var(--gold2)">Quick check-in</div>
-        <h3>What is getting in your way lately?</h3>
-        <p>Choose the closest match in each row, then see where to start.</p>
-        <div class="result" id="profileResult" hidden><h4 id="profileText"></h4><ul id="profileTips"></ul></div>
-      </div>
-      <div class="form">
-        <fieldset class="field"><legend>01 · My biggest study challenge</legend><div class="choices">
-          <label class="choice"><input type="radio" name="challenge" value="focus" checked><span>Staying focused</span></label><label class="choice"><input type="radio" name="challenge" value="memory"><span>Remembering material</span></label><label class="choice"><input type="radio" name="challenge" value="stress"><span>Exam stress</span></label><label class="choice"><input type="radio" name="challenge" value="motivation"><span>Getting started</span></label></div></fieldset>
-        <fieldset class="field"><legend>02 · My usual study habit</legend><div class="choices">
-          <label class="choice"><input type="radio" name="habit" value="reread" checked><span>Reread or highlight</span></label><label class="choice"><input type="radio" name="habit" value="cram"><span>Cram at the end</span></label><label class="choice"><input type="radio" name="habit" value="practice"><span>Practice questions</span></label><label class="choice"><input type="radio" name="habit" value="avoid"><span>Put it off</span></label></div></fieldset>
-        <fieldset class="field"><legend>03 · Where I usually study</legend><div class="choices">
-          <label class="choice"><input type="radio" name="place" value="davis" checked><span>Davis Library</span></label><label class="choice"><input type="radio" name="place" value="room"><span>My room</span></label><label class="choice"><input type="radio" name="place" value="coffee"><span>Coffee shop</span></label><label class="choice"><input type="radio" name="place" value="anywhere"><span>Wherever I can</span></label></div></fieldset>
-        <div><button class="btn gold" id="makeProfile" type="button">Show my starting point</button></div>
-      </div>
-    </div>
-    <div class="tiles" id="tiles"></div>
-  </section>
+  <section class="section wrap" id="checkin">
+    <div class="head"><div class="kicker">Start with you</div><div><h2>Your habits are data. Let's use them.</h2><p>Pick what sounds most like your semester so far. There are no "good student" answers here, and you can change them any time.</p></div></div>
+    <div class="profile">
+      <div>
+        <div class="lede" style="color:var(--gold2)">Quick check-in</div>
+        <h3>What is getting in your way lately?</h3>
+        <p>Choose the closest match in each row, then see where to start.</p>
+        <div class="result" id="profileResult" hidden><h4 id="profileText"></h4><ul id="profileTips"></ul></div>
+      </div>
+      <div class="form">
+        <fieldset class="field"><legend>01 · My biggest study challenge</legend><div class="choices">
+          <label class="choice"><input type="radio" name="challenge" value="focus" checked><span>Staying focused</span></label><label class="choice"><input type="radio" name="challenge" value="memory"><span>Remembering material</span></label><label class="choice"><input type="radio" name="challenge" value="stress"><span>Exam stress</span></label><label class="choice"><input type="radio" name="challenge" value="motivation"><span>Getting started</span></label></div></fieldset>
+        <fieldset class="field"><legend>02 · My usual study habit</legend><div class="choices">
+          <label class="choice"><input type="radio" name="habit" value="reread" checked><span>Reread or highlight</span></label><label class="choice"><input type="radio" name="habit" value="cram"><span>Cram at the end</span></label><label class="choice"><input type="radio" name="habit" value="practice"><span>Practice questions</span></label><label class="choice"><input type="radio" name="habit" value="avoid"><span>Put it off</span></label></div></fieldset>
+        <fieldset class="field"><legend>03 · Where I usually study</legend><div class="choices">
+          <label class="choice"><input type="radio" name="place" value="davis" checked><span>Davis Library</span></label><label class="choice"><input type="radio" name="place" value="room"><span>My room</span></label><label class="choice"><input type="radio" name="place" value="coffee"><span>Coffee shop</span></label><label class="choice"><input type="radio" name="place" value="anywhere"><span>Wherever I can</span></label></div></fieldset>
+        <div><button class="btn gold" id="makeProfile" type="button">Show my starting point</button></div>
+      </div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
 </section>
 
 <!-- UNIT 5 -->
 <section class="panel wrap" id="p-u5" role="tabpanel" aria-labelledby="t-u5" hidden>
-  <div class="banner"><div class="big">01</div><div><div class="no">Chapter 1 · Unit 5</div><h2>Why you do what you do.</h2><p>Your phone is designed to pull your attention. Your study routine can be designed to support it. Here is how rewards and surprises shape behavior.</p></div></div>
+  <div class="banner"><div class="big">01</div><div><div class="no">Chapter 1 · Unit 5</div><h2>Why you do what you do.</h2><p>Your phone is designed to pull your attention. Your study routine can be designed to support it. Here is how rewards and surprises shape behavior.</p></div></div>
 
-  <article class="concept" data-concept="schedule"><div class="intro"><span class="idx">01</span><span class="tag">Unit 5 · Operant conditioning</span><h3>Reinforcement schedules</h3><p>Why one more scroll can feel impossible to resist, while finishing five practice questions can feel like a chore.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">A reinforcement schedule describes how often a behavior is followed by a reward. On a <b>fixed-ratio</b> schedule, a reward follows a predictable number of responses. On a <b>variable-ratio</b> schedule, the number changes. Unpredictable rewards keep a behavior going because the next response might pay off.</p>
-    <div class="label">Try it · two reward systems</div>
-    <div class="two">
-      <div class="mini"><h4>Study sprint</h4><p>A small reward after every fifth question.</p><div class="pills" style="margin:0"><button class="pill" id="studyTap">Complete a question</button><button class="pill" id="study10">Do 10</button></div><div class="meter g"><i id="studyMeter"></i></div><div class="mrow"><span id="studyCount">0 / 5 questions</span><b id="studyReward">0 rewards</b></div><p class="note" id="studyMsg" aria-live="polite">Your break is predictable.</p></div>
-      <div class="mini"><h4>Phone check</h4><p>Notifications appear unpredictably. Try a few checks.</p><div class="pills" style="margin:0"><button class="pill" id="phoneTap">Check phone</button><button class="pill" id="phone10">Check 10 times</button></div><div class="meter"><i id="phoneMeter"></i></div><div class="mrow"><span id="phoneCount">0 checks</span><b id="phoneReward">0 hits</b></div><p class="note" id="phoneMsg" aria-live="polite">Sometimes there's something new. Sometimes not.</p></div>
-    </div>
-    <div class="label" style="margin-top:16px">See it · the reward pattern</div>
-    <div class="rec-row"><span>Study</span><div class="dots" id="studyDots"></div></div>
-    <div class="rec-row"><span>Phone</span><div class="dots" id="phoneDots"></div></div>
-    <p class="note">Each dot is one response; gold dots paid off. Study rewards land like clockwork. Phone rewards land at random, so you can never be sure the next check won't pay.</p>
-    <div class="move"><b>The playbook move</b>Make study rewards predictable: finish a short set, then take a planned break. Put your phone out of reach during the set so an unpredictable notification is less likely to pull you away.</div></div></article>
+  <article class="concept" data-concept="schedule"><div class="intro"><span class="idx">01</span><span class="tag">Unit 5 · Operant conditioning</span><h3>Reinforcement schedules</h3><p>Why one more scroll can feel impossible to resist, while finishing five practice questions can feel like a chore.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">A reinforcement schedule describes how often a behavior is followed by a reward. On a <b>fixed-ratio</b> schedule, a reward follows a predictable number of responses. On a <b>variable-ratio</b> schedule, the number changes. Unpredictable rewards keep a behavior going because the next response might pay off.</p>
+    <div class="label">Try it · two reward systems</div>
+    <div class="two">
+      <div class="mini"><h4>Study sprint</h4><p>A small reward after every fifth question.</p><div class="pills" style="margin:0"><button class="pill" id="studyTap">Complete a question</button><button class="pill" id="study10">Do 10</button></div><div class="meter g"><i id="studyMeter"></i></div><div class="mrow"><span id="studyCount">0 / 5 questions</span><b id="studyReward">0 rewards</b></div><p class="note" id="studyMsg" aria-live="polite">Your break is predictable.</p></div>
+      <div class="mini"><h4>Phone check simulation</h4><p>Each check has a chance of revealing a new post. Try a few checks.</p><div class="pills" style="margin:0"><button class="pill" id="phoneTap">Check phone</button><button class="pill" id="phone10">Check 10 times</button></div><div class="meter"><i id="phoneMeter"></i></div><div class="mrow"><span id="phoneCount">0 checks</span><b id="phoneReward">0 hits</b></div><p class="note" id="phoneMsg" aria-live="polite">Sometimes there's something new. Sometimes not.</p></div>
+    </div>
+    <div class="label" style="margin-top:16px">See it · the reward pattern</div>
+    <div class="rec-row"><span>Study</span><div class="dots" id="studyDots"></div></div>
+    <div class="rec-row"><span>Phone</span><div class="dots" id="phoneDots"></div></div>
+    <p class="note">Each dot is one response; gold dots paid off. Study rewards arrive after five questions. This check-based simulation varies the number of checks before a new post; real notifications may instead depend on time.</p>
+    <div class="move"><b>The playbook move</b>Make study rewards predictable: finish a short set, then take a planned break. Put your phone out of reach during the set so an unpredictable notification is less likely to pull you away.</div></div></article>
 
-  <article class="concept" data-concept="prediction"><div class="intro"><span class="idx">02</span><span class="tag">Unit 5 · Prediction error</span><h3>Prediction error</h3><p>Your brain updates when what happens differs from what you expected. A wrong answer is useful information.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">A prediction error is the difference between an expected outcome and the one that actually occurs. In reward learning, dopamine activity signals this difference. In studying, committing to an answer before checking it makes the correction more informative, especially when you were confident and wrong.</p>
-    <div class="label">See it · a dopamine neuron learning</div>
-    <div class="pills" data-group="da"><button class="pill active" data-da="0">Surprise reward</button><button class="pill" data-da="1">Reward expected</button><button class="pill" data-da="2">Expected, but no reward</button></div>
-    <div class="fig"><svg id="daFig" role="img" aria-label="Dopamine neuron firing over time around a cue and a reward"></svg></div>
-    <div class="feedback" id="daText"></div>
-    <div class="label" style="margin-top:20px">Try it · make a prediction first</div>
-    <div class="scenario"><p>You're reviewing for a biology exam. Which habit is most likely to help you remember the material later?</p><div class="answers" data-quiz="prediction"><button class="answer">A. Read the same page four times.</button><button class="answer">B. Highlight every key sentence.</button><button class="answer" data-correct>C. Close the notes and try to recall the ideas.</button><button class="answer">D. Copy the notes word for word.</button></div><div class="feedback" aria-live="polite"></div></div>
-    <div class="move"><b>The playbook move</b>Before opening the answer key, write down your best answer and how confident you are. Then correct it. The questions you're unsure about show you what needs another round.</div></div></article>
+  <article class="concept" data-concept="prediction"><div class="intro"><span class="idx">02</span><span class="tag">Unit 5 · Prediction error</span><h3>Prediction error</h3><p>Your brain updates when what happens differs from what you expected. A wrong answer is useful information.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">A prediction error is the difference between an expected outcome and the one that actually occurs. In reward learning, dopamine activity signals this difference. In studying, committing to an answer before checking it makes the correction more informative, especially when you were confident and wrong.</p>
+    <div class="label">See it · a dopamine neuron learning</div>
+    <div class="pills" data-group="da"><button class="pill active" data-da="0">Surprise reward</button><button class="pill" data-da="1">Reward expected</button><button class="pill" data-da="2">Expected, but no reward</button></div>
+    <div class="fig"><svg id="daFig" role="img" aria-label="Dopamine neuron firing over time around a cue and a reward"></svg></div>
+    <div class="feedback" id="daText"></div>
+    <div class="label" style="margin-top:20px">Try it · make a prediction first</div>
+    <div class="scenario"><p>You're reviewing for a biology exam. Which habit is most likely to help you remember the material later?</p><div class="answers" data-quiz="prediction"><button class="answer">A. Read the same page four times.</button><button class="answer">B. Highlight every key sentence.</button><button class="answer" data-correct>C. Close the notes and try to recall the ideas.</button><button class="answer">D. Copy the notes word for word.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="move"><b>The playbook move</b>Before opening the answer key, write down your best answer and how confident you are. Then correct it. The questions you're unsure about show you what needs another round.</div></div></article>
+  <section class="workshop" aria-labelledby="u5-lab-title"><div class="workshop-head"><div><div class="label">Field exercise · Unit 5</div><h3 id="u5-lab-title">Spot the reward rule.</h3><p>Work through three campus examples. Decide what makes the next reward possible, then save one change to your own study routine.</p></div><span class="workshop-count" id="u5LabCount"></span></div><div id="u5Lab"></div></section>
 </section>
 
 <!-- UNIT 6 -->
 <section class="panel wrap" id="p-u6" role="tabpanel" aria-labelledby="t-u6" hidden>
-  <div class="banner"><div class="big">02</div><div><div class="no">Chapter 2 · Unit 6</div><h2>Learning beyond the classroom.</h2><p>Getting homework right is not the same as solving a new exam question. The goal is to recognize what matters when the surface details change.</p></div></div>
+  <div class="banner"><div class="big">02</div><div><div class="no">Chapter 2 · Unit 6</div><h2>Learning beyond the classroom.</h2><p>Getting homework right is not the same as solving a new exam question. The goal is to recognize what matters when the surface details change.</p></div></div>
 
-  <article class="concept" data-concept="transfer"><div class="intro"><span class="idx">03</span><span class="tag">Unit 6 · Transfer</span><h3>Generalization and discrimination</h3><p>Why you can ace the practice set and still get thrown by a differently worded exam question.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science"><b>Generalization</b> means applying what you've learned to a new situation that shares important features with the original. <b>Discrimination</b> means noticing which features matter and which do not. Practicing only one type of problem lets you follow a pattern without learning when to use it.</p>
-    <div class="label">See it · the generalization gradient</div>
-    <div class="pills" data-group="grad"><button class="pill active" data-g="0">20 problems of one type</button><button class="pill" data-g="1">20 mixed problems</button></div>
-    <div class="fig"><svg id="gradFig" role="img" aria-label="Score falling as exam questions look less like practice, for blocked and mixed practice"></svg></div>
-    <div class="feedback" id="gradText"></div>
-    <p class="note">Illustrative curves showing the pattern, not measured data.</p>
-    <div class="label" style="margin-top:20px">Try it · name the method</div>
-    <div class="scenario"><p>Six chemistry problems, shuffled like an exam. Don't solve them. Just spot what kind each one is.</p>
-      <div class="gq" id="mQ" aria-live="polite"></div>
-      <div class="pills" id="mOpts"><button class="pill" data-m="eq">Equilibrium</button><button class="pill" data-m="ab">Acid-base</button><button class="pill" data-m="kin">Kinetics</button></div>
-      <div class="feedback" id="mFb" aria-live="polite"></div>
-      <div class="tally" id="mTally"></div></div>
-    <div class="move"><b>The playbook move</b>Once you've learned the basics, mix problem types. Before solving each one, ask: "What kind of problem is this, and what clue tells me?" You are practicing choosing a strategy, not just repeating one.</div></div></article>
+  <article class="concept" data-concept="transfer"><div class="intro"><span class="idx">03</span><span class="tag">Unit 6 · Transfer</span><h3>Generalization and discrimination</h3><p>Why you can ace the practice set and still get thrown by a differently worded exam question.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science"><b>Generalization</b> means applying what you've learned to a new situation that shares important features with the original. <b>Discrimination</b> means noticing which features matter and which do not. Practicing only one type of problem lets you follow a pattern without learning when to use it.</p>
+    <div class="label">See it · the generalization gradient</div>
+    <div class="pills" data-group="grad"><button class="pill active" data-g="0">20 problems of one type</button><button class="pill" data-g="1">20 mixed problems</button></div>
+    <div class="fig"><svg id="gradFig" role="img" aria-label="Score falling as exam questions look less like practice, for blocked and mixed practice"></svg></div>
+    <div class="feedback" id="gradText"></div>
+    <p class="note">Illustrative curves showing the pattern, not measured data.</p>
+    <div class="label" style="margin-top:20px">Try it · name the method</div>
+    <div class="scenario"><p>Six chemistry problems, shuffled like an exam. Don't solve them. Just spot what kind each one is.</p>
+      <div class="gq" id="mQ" aria-live="polite"></div>
+      <div class="pills" id="mOpts"><button class="pill" data-m="eq">Equilibrium</button><button class="pill" data-m="ab">Acid-base</button><button class="pill" data-m="kin">Kinetics</button></div>
+      <div class="feedback" id="mFb" aria-live="polite"></div>
+      <div class="tally" id="mTally"></div></div>
+    <div class="move"><b>The playbook move</b>Once you've learned the basics, mix problem types. Before solving each one, ask: "What kind of problem is this, and what clue tells me?" You are practicing choosing a strategy, not just repeating one.</div></div></article>
 
-  <article class="concept" data-concept="concepts"><div class="intro"><span class="idx">04</span><span class="tag">Unit 6 · Concept formation</span><h3>Build the category, not just the answer</h3><p>Learning a concept means finding the features that make examples belong together.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">Concept formation means learning to group examples by shared, relevant features. A strong concept is more than one memorized example. Comparing examples with non-examples helps you notice the defining features.</p>
-    <div class="label">Try it · sort the memories</div>
-    <div class="scenario"><p>Sort each memory. The test: were you there, at a particular time and place?</p>
-      <div class="sortcard" id="sCard" aria-live="polite"></div>
-      <div class="pills" id="sOpts"><button class="pill" data-sort="E">Episodic</button><button class="pill" data-sort="S">Semantic</button></div>
-      <div class="feedback" id="conceptFeedback" aria-live="polite"></div>
-      <div class="bins"><div class="bin"><b>Episodic · events you lived</b><div id="binE"></div></div><div class="bin"><b>Semantic · facts you know</b><div id="binS"></div></div></div></div>
-    <div class="move"><b>The playbook move</b>For each new concept, make two columns: "fits" and "doesn't fit." Write one reason beside each example. This teaches you where the idea's boundary is.</div></div></article>
+  <article class="concept" data-concept="concepts"><div class="intro"><span class="idx">04</span><span class="tag">Unit 6 · Concept formation</span><h3>Build the category, not just the answer</h3><p>Learning a concept means finding the features that make examples belong together.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">Concept formation means learning to group examples by shared, relevant features. A strong concept is more than one memorized example. Comparing examples with non-examples helps you notice the defining features.</p>
+    <div class="label">Try it · sort the memories</div>
+    <div class="scenario"><p>Sort each memory. The test: were you there, at a particular time and place?</p>
+      <div class="sortcard" id="sCard" aria-live="polite"></div>
+      <div class="pills" id="sOpts"><button class="pill" data-sort="E">Episodic</button><button class="pill" data-sort="S">Semantic</button></div>
+      <div class="feedback" id="conceptFeedback" aria-live="polite"></div>
+      <div class="bins"><div class="bin"><b>Episodic · events you lived</b><div id="binE"></div></div><div class="bin"><b>Semantic · facts you know</b><div id="binS"></div></div></div></div>
+    <div class="move"><b>The playbook move</b>For each new concept, make two columns: "fits" and "doesn't fit." Write one reason beside each example. This teaches you where the idea's boundary is.</div></div></article>
+  <section class="workshop" aria-labelledby="u6-lab-title"><div class="workshop-head"><div><div class="label">Field exercise · Unit 6</div><h3 id="u6-lab-title">Find the clue that matters.</h3><p>Try new-looking problems and decide which feature tells you how to solve them. This is the choice you have to make on an exam.</p></div><span class="workshop-count" id="u6LabCount"></span></div><div id="u6Lab"></div></section>
 </section>
 
 <!-- UNIT 7 -->
 <section class="panel wrap" id="p-u7" role="tabpanel" aria-labelledby="t-u7" hidden>
-  <div class="banner"><div class="big">03</div><div><div class="no">Chapter 3 · Unit 7</div><h2>How to actually remember things.</h2><p>Memory is not a save button. Information has to be encoded, stabilized and retrieved, and each step is something you can influence.</p></div></div>
+  <div class="banner"><div class="big">03</div><div><div class="no">Chapter 3 · Unit 7</div><h2>How to actually remember things.</h2><p>Memory is not a save button. Information has to be encoded, stabilized and retrieved, and each step is something you can influence.</p></div></div>
 
-  <article class="concept" data-concept="encoding"><div class="intro"><span class="idx">05</span><span class="tag">Unit 7 · Encoding</span><h3>Encode with meaning</h3><p>Why connecting a new idea to something you already know makes it easier to remember.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science"><b>Encoding</b> is getting information into memory. Processing meaning and making connections creates richer retrieval cues than repeating words. <b>Episodic memory</b> holds personally experienced events; <b>semantic memory</b> holds facts and general knowledge.</p>
-    <div class="label">Try it · remember a new classmate</div>
-    <div class="scenario"><p>You've just met Jordan at the Pit. How will you remember the name?</p><div class="pills" data-group="encoding"><button class="pill active" data-level="1">Repeat "Jordan"</button><button class="pill" data-level="2">Link the name to a detail</button><button class="pill" data-level="3">Connect it to a story</button></div>
-      <div class="fig"><svg id="netFig" role="img" aria-label="Memory network around the name Jordan, growing as you add connections"></svg></div>
-      <div class="mrow"><span>Ways back to the name</span><b id="encodingValue">1 route</b></div><div class="feedback" id="encodingFeedback">Repeating gives you a brief rehearsal. Try adding a detail or a small story to create more ways back to the name.</div></div>
-    <div class="move"><b>The playbook move</b>After class, explain one idea in your own words and tie it to a specific example. For a new name, connect it to where you met or something the person shared.</div></div></article>
+  <article class="concept" data-concept="encoding"><div class="intro"><span class="idx">05</span><span class="tag">Unit 7 · Encoding</span><h3>Encode with meaning</h3><p>Why connecting a new idea to something you already know makes it easier to remember.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science"><b>Encoding</b> is getting information into memory. Processing meaning and making connections creates richer retrieval cues than repeating words. <b>Episodic memory</b> holds personally experienced events; <b>semantic memory</b> holds facts and general knowledge.</p>
+    <div class="label">Try it · remember a new classmate</div>
+    <div class="scenario"><p>You've just met Jordan at the Pit. How will you remember the name?</p><div class="pills" data-group="encoding"><button class="pill active" data-level="1">Repeat "Jordan"</button><button class="pill" data-level="2">Link the name to a detail</button><button class="pill" data-level="3">Connect it to a story</button></div>
+      <div class="fig"><svg id="netFig" role="img" aria-label="Memory network around the name Jordan, growing as you add connections"></svg></div>
+      <div class="mrow"><span>Ways back to the name</span><b id="encodingValue">1 route</b></div><div class="feedback" id="encodingFeedback">Repeating gives you a brief rehearsal. Try adding a detail or a small story to create more ways back to the name.</div></div>
+    <div class="move"><b>The playbook move</b>After class, explain one idea in your own words and tie it to a specific example. For a new name, connect it to where you met or something the person shared.</div></div></article>
 
-  <article class="concept" data-concept="consolidation"><div class="intro"><span class="idx">06</span><span class="tag">Unit 7 · Consolidation</span><h3>Sleep is part of studying</h3><p>An all-nighter adds study hours while taking away the conditions that help learning stick.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science"><b>Consolidation</b> refers to processes that stabilize memories over time. Sleep supports consolidation, and sleep loss also reduces attention and retrieval the next day.</p>
-    <div class="label">Try it · the night before the exam</div>
-    <div class="scenario"><p>You start studying at 6 p.m. Your alarm is at 8 a.m. When do you stop?</p>
-      <div class="mrow"><span>Stop studying at</span><b id="stopVal">4:00 a.m.</b></div>
-      <input class="slider" type="range" min="22" max="28" step="0.5" value="28" id="stopSlider" aria-label="Time you stop studying">
-      <div class="night" id="night" aria-hidden="true"></div>
-      <div class="hl" aria-hidden="true"><span style="left:0">6 pm</span><span style="left:28.57%">10 pm</span><span style="left:57.14%">2 am</span><span style="left:100%">8 am</span></div>
-      <div class="legend"><span><i style="background:var(--wine)"></i><b id="studyHrs">10 h</b> studying</span><span><i style="background:var(--green)"></i><b id="sleepHrs">4 h</b> sleep</span></div>
-      <div style="margin-top:6px"><div class="mrow"><span>Memory support</span><b id="memoryScore">45 / 100</b></div><div class="meter g"><i id="memoryMeter" style="width:45%"></i></div><div class="mrow"><span>Exam focus</span><b id="focusScore">35 / 100</b></div><div class="meter"><i id="focusMeter" style="width:35%"></i></div></div>
-      <div class="feedback" id="sleepFeedback">Staying up late cuts into the sleep that supports consolidation and next-day attention.</div><p class="note">Illustrative values, not measured outcomes for any individual.</p></div>
-    <div class="move"><b>The playbook move</b>Spread review across several days. Set a stop time the night before an exam and protect a full night of sleep instead of treating it as spare study time.</div></div></article>
+  <article class="concept" data-concept="consolidation"><div class="intro"><span class="idx">06</span><span class="tag">Unit 7 · Consolidation</span><h3>Sleep is part of studying</h3><p>An all-nighter adds study hours while taking away the conditions that help learning stick.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science"><b>Consolidation</b> refers to processes that stabilize memories over time. Sleep supports consolidation, and sleep loss also reduces attention and retrieval the next day.</p>
+    <div class="label">Try it · the night before the exam</div>
+    <div class="scenario"><p>You start studying at 6 p.m. Your alarm is at 8 a.m. When do you stop?</p>
+      <div class="mrow"><span>Stop studying at</span><b id="stopVal">4:00 a.m.</b></div>
+      <input class="slider" type="range" min="22" max="28" step="0.5" value="28" id="stopSlider" aria-label="Time you stop studying">
+      <div class="night" id="night" aria-hidden="true"></div>
+      <div class="hl" aria-hidden="true"><span style="left:0">6 pm</span><span style="left:28.57%">10 pm</span><span style="left:57.14%">2 am</span><span style="left:100%">8 am</span></div>
+      <div class="legend"><span><i style="background:var(--wine)"></i><b id="studyHrs">10 h</b> studying</span><span><i style="background:var(--green)"></i><b id="sleepHrs">4 h</b> sleep</span></div>
+      <div style="margin-top:6px"><div class="mrow"><span>Memory support</span><b id="memoryScore">45 / 100</b></div><div class="meter g"><i id="memoryMeter" style="width:45%"></i></div><div class="mrow"><span>Exam focus</span><b id="focusScore">35 / 100</b></div><div class="meter"><i id="focusMeter" style="width:35%"></i></div></div>
+      <div class="feedback" id="sleepFeedback">Staying up late cuts into the sleep that supports consolidation and next-day attention.</div><p class="note">Illustrative values, not measured outcomes for any individual.</p></div>
+    <div class="move"><b>The playbook move</b>Spread review across several days. Set a stop time the night before an exam and protect a full night of sleep instead of treating it as spare study time.</div></div></article>
 
-  <article class="concept" data-concept="retrieval"><div class="intro"><span class="idx">07</span><span class="tag">Unit 7 · Retrieval and reconsolidation</span><h3>Practice pulling it out</h3><p>Recognition feels familiar. Retrieval checks whether you can produce the idea without looking.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science"><b>Retrieval practice</b> is actively bringing information to mind, and it improves later retention more than extra passive review. <b>Reconsolidation</b> describes how a reactivated memory can become temporarily modifiable before being stored again; it does not mean every act of remembering changes a memory.</p>
-    <div class="label">See it · beat the forgetting curve</div>
-    <div class="scenario"><p>You learn a topic on Day 1. The exam is Day 8. Tap days to add a 20-minute review and watch what you keep.</p>
-      <div class="days" id="days"></div>
-      <div class="pills" data-group="spaceP" style="margin-top:0"><button class="pill" data-p="">No reviews</button><button class="pill active" data-p="7">Cram the night before</button><button class="pill" data-p="2,4,7">Spaced: days 2, 4, 7</button></div>
-      <div class="fig"><svg id="curveFig" role="img" aria-label="Forgetting curve from day 1 to day 14 with review sessions"></svg></div>
-      <div class="mrow"><span>Remembered on exam day</span><b id="examVal"></b></div>
-      <div class="mrow"><span>Still there a week later</span><b id="laterVal"></b></div>
-      <p class="note">Simplified model: each retrieval resets the curve and makes it fall more slowly. Values are illustrative.</p></div>
-    <div class="label" style="margin-top:20px">Try it · flashcards</div>
-    <div class="flash" id="flashcard" aria-live="polite"></div>
-    <div class="pills"><button class="pill" id="revealFlash">Reveal answer</button><button class="pill" id="gotFlash" hidden>Got it</button><button class="pill" id="missFlash" hidden>Missed it, show again soon</button></div>
-    <p class="note" id="flashFeedback">Say or write your answer before revealing.</p>
-    <div class="move"><b>The playbook move</b>Close your notes and write what you remember. Check for gaps, then revisit the missed material later: today, in two days, and in a week.</div></div></article>
+  <article class="concept" data-concept="retrieval"><div class="intro"><span class="idx">07</span><span class="tag">Unit 7 · Retrieval and reconsolidation</span><h3>Practice pulling it out</h3><p>Recognition feels familiar. Retrieval checks whether you can produce the idea without looking.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science"><b>Retrieval practice</b> is actively bringing information to mind, and it improves later retention more than extra passive review. <b>Reconsolidation</b> describes how a reactivated memory can become temporarily modifiable before being stored again; it does not mean every act of remembering changes a memory.</p>
+    <div class="label">See it · beat the forgetting curve</div>
+    <div class="scenario"><p>You learn a topic on Day 1. The exam is Day 8. Tap days to add a 20-minute review and watch what you keep.</p>
+      <div class="days" id="days"></div>
+      <div class="pills" data-group="spaceP" style="margin-top:0"><button class="pill" data-p="">No reviews</button><button class="pill active" data-p="7">Cram the night before</button><button class="pill" data-p="2,4,7">Spaced: days 2, 4, 7</button></div>
+      <div class="fig"><svg id="curveFig" role="img" aria-label="Forgetting curve from day 1 to day 14 with review sessions"></svg></div>
+      <div class="mrow"><span>Remembered on exam day</span><b id="examVal"></b></div>
+      <div class="mrow"><span>Still there a week later</span><b id="laterVal"></b></div>
+      <p class="note">Simplified model: each retrieval resets the curve and makes it fall more slowly. Values are illustrative.</p></div>
+    <div class="label" style="margin-top:20px">Try it · flashcards</div>
+    <div class="flash" id="flashcard" aria-live="polite"></div>
+    <div class="pills"><button class="pill" id="revealFlash">Reveal answer</button><button class="pill" id="gotFlash" hidden>Got it</button><button class="pill" id="missFlash" hidden>Missed it, show again soon</button></div>
+    <p class="note" id="flashFeedback">Say or write your answer before revealing.</p>
+    <div class="move"><b>The playbook move</b>Close your notes and write what you remember. Check for gaps, then revisit the missed material later: today, in two days, and in a week.</div></div></article>
+  <section class="workshop" aria-labelledby="u7-lab-title"><div class="workshop-head"><div><div class="label">Field exercise · Unit 7</div><h3 id="u7-lab-title">Repair a study week.</h3><p>Choose a better move at each point in a real week, then write down when you will try it. Use the sleep and spacing models above to test your thinking.</p></div><span class="workshop-count" id="u7LabCount"></span></div><div id="u7Lab"></div></section>
 </section>
 
 <!-- UNIT 8 -->
 <section class="panel wrap" id="p-u8" role="tabpanel" aria-labelledby="t-u8" hidden>
-  <div class="banner"><div class="big">04</div><div><div class="no">Chapter 4 · Unit 8</div><h2>Your brain under pressure.</h2><p>Stress is not simply good or bad. Its effects depend on intensity, the task and the person. Here is what you can influence when the pressure is on.</p></div></div>
+  <div class="banner"><div class="big">04</div><div><div class="no">Chapter 4 · Unit 8</div><h2>Your brain under pressure.</h2><p>Stress is not simply good or bad. Its effects depend on intensity, the task and the person. Here is what you can influence when the pressure is on.</p></div></div>
 
-  <article class="concept" data-concept="arousal"><div class="intro"><span class="idx">08</span><span class="tag">Unit 8 · Arousal and attention</span><h3>Find your working zone</h3><p>A little activation sharpens attention. Too much makes complex thinking harder.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">The Yerkes–Dodson relationship is often drawn as an inverted U: performance improves as arousal rises from low levels, then declines when arousal gets too high. It is a simplified model, not a universal law, and the best level varies with the person and the task.</p>
-    <div class="label">Try it · adjust your arousal</div>
-    <div class="scenario"><div class="pills" data-group="task" style="margin:0 0 12px"><button class="pill" data-task="62">Simple task: flashcards</button><button class="pill active" data-task="38">Complex task: an orgo exam</button></div>
-      <div class="mrow"><span>Low activation</span><b id="arousalValue">35 / 100</b><span>High stress</span></div>
-      <input class="slider" type="range" min="0" max="100" value="35" id="arousalSlider" aria-label="Arousal level">
-      <div class="fig"><svg id="arFig" role="img" aria-label="Inverted U curve of performance against arousal"></svg></div>
-      <div class="feedback" id="arousalFeedback"></div></div>
-    <div class="move"><b>The playbook move</b>If you're under-activated, change your state: stand up, walk to the library, or study with a partner. If you're overwhelmed, slow your breathing, cut distractions, and start with one manageable question.</div></div></article>
+  <article class="concept" data-concept="arousal"><div class="intro"><span class="idx">08</span><span class="tag">Unit 8 · Arousal and attention</span><h3>Find your working zone</h3><p>A little activation sharpens attention. Too much makes complex thinking harder.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">The Yerkes–Dodson relationship is often drawn as an inverted U: performance improves as arousal rises from low levels, then declines when arousal gets too high. It is a simplified model, not a universal law, and the best level varies with the person and the task.</p>
+    <div class="label">Try it · adjust your arousal</div>
+    <div class="scenario"><div class="pills" data-group="task" style="margin:0 0 12px"><button class="pill" data-task="62">Simple task: flashcards</button><button class="pill active" data-task="38">Complex task: an orgo exam</button></div>
+      <div class="mrow"><span>Low activation</span><b id="arousalValue">35 / 100</b><span>High stress</span></div>
+      <input class="slider" type="range" min="0" max="100" value="35" id="arousalSlider" aria-label="Arousal level">
+      <div class="fig"><svg id="arFig" role="img" aria-label="Inverted U curve of performance against arousal"></svg></div>
+      <div class="feedback" id="arousalFeedback"></div></div>
+    <div class="move"><b>The playbook move</b>If you're under-activated, change your state: stand up, walk to the library, or study with a partner. If you're overwhelmed, slow your breathing, cut distractions, and start with one manageable question.</div></div></article>
 
-  <article class="concept" data-concept="bla"><div class="intro"><span class="idx">09</span><span class="tag">Unit 8 · Emotional learning</span><h3>Emotion can tag a memory</h3><p>Why you remember a high-stakes moment vividly but forget an ordinary Tuesday lecture.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">The <b>basolateral amygdala (BLA)</b> helps emotional arousal strengthen memory consolidation. Emotional significance can make some parts of an event stick. That does not mean every detail is accurate, or that stress always improves memory.</p>
-    <div class="label">See it · one Tuesday, remembered later</div>
-    <div class="scenario"><div class="pills" data-group="bla" style="margin:0 0 8px"><button class="pill active" data-t="0">That night</button><button class="pill" data-t="7">One week later</button><button class="pill" data-t="30">One month later</button></div>
-      <div id="dayList"></div>
-      <p class="note" id="blaNote">Everything is still fresh. Now jump ahead.</p></div>
-    <div class="label" style="margin-top:20px">Try it · which moment sticks?</div>
-    <div class="scenario"><p>Which experience is more likely to get a memory boost from emotional arousal?</p><div class="answers" data-quiz="bla"><button class="answer">A. A routine walk between classes.</button><button class="answer" data-correct>B. Hearing your name called for an award you didn't expect.</button></div><div class="feedback" aria-live="polite"></div></div>
-    <div class="move"><b>The playbook move</b>Use emotion as a cue, not a study strategy. Tie course material to an example that matters to you, but don't assume feeling stressed makes learning better.</div></div></article>
+  <article class="concept" data-concept="bla"><div class="intro"><span class="idx">09</span><span class="tag">Unit 8 · Emotional learning</span><h3>Emotion can tag a memory</h3><p>Why you remember a high-stakes moment vividly but forget an ordinary Tuesday lecture.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">The <b>basolateral amygdala (BLA)</b> helps emotional arousal strengthen memory consolidation. Emotional significance can make some parts of an event stick. That does not mean every detail is accurate, or that stress always improves memory.</p>
+    <div class="label">See it · one Tuesday, remembered later</div>
+    <div class="scenario"><div class="pills" data-group="bla" style="margin:0 0 8px"><button class="pill active" data-t="0">That night</button><button class="pill" data-t="7">One week later</button><button class="pill" data-t="30">One month later</button></div>
+      <div id="dayList"></div>
+      <p class="note" id="blaNote">Everything is still fresh. Now jump ahead.</p></div>
+    <div class="label" style="margin-top:20px">Try it · which moment sticks?</div>
+    <div class="scenario"><p>Which experience is more likely to get a memory boost from emotional arousal?</p><div class="answers" data-quiz="bla"><button class="answer">A. A routine walk between classes.</button><button class="answer" data-correct>B. Hearing your name called for an award you didn't expect.</button></div><div class="feedback" aria-live="polite"></div></div>
+    <div class="move"><b>The playbook move</b>Use emotion as a cue, not a study strategy. Tie course material to an example that matters to you, but don't assume feeling stressed makes learning better.</div></div></article>
 
-  <article class="concept" data-concept="coping"><div class="intro"><span class="idx">10</span><span class="tag">Unit 8 · Learned helplessness and the PFC</span><h3>A setback is not a verdict</h3><p>One difficult exam does not tell you whether you can succeed in the course.</p></div>
-  <div class="body"><div class="label">The science</div><p class="science">Learned helplessness describes reduced attempts to act after repeated experiences of uncontrollability. Research on active coping highlights the prefrontal cortex in detecting and using control. The practical point: find a change you can test instead of assuming the outcome is fixed.</p>
-    <div class="label">Try it · you got a 62 on your first chem midterm</div>
-    <div class="scenario"><div class="answers" data-quiz="coping"><button class="answer" data-choice="helpless">A. "I'm just not a chemistry person."</button><button class="answer" data-choice="active" data-correct>B. Review the exam, go to office hours, and change one part of my study routine.</button><button class="answer" data-choice="avoid">C. Avoid chemistry until the next exam.</button></div><div class="feedback" aria-live="polite"></div>
-      <div class="fig"><svg id="copeFig" role="img" aria-label="Possible grade paths across four exams for each response"></svg></div>
-      <p class="note">Illustrative paths, not predictions. The point is the direction each choice tends to push.</p></div>
-    <div class="move"><b>The playbook move</b>After a disappointing grade, choose one controllable next step: diagnose the missed questions, go to office hours, start practice earlier, or compare approaches with a classmate. Small experiments tell you what works.</div></div></article>
+  <article class="concept" data-concept="coping"><div class="intro"><span class="idx">10</span><span class="tag">Unit 8 · Learned helplessness and the PFC</span><h3>A setback is not a verdict</h3><p>One difficult exam does not tell you whether you can succeed in the course.</p></div>
+  <div class="body"><div class="label">The science</div><p class="science">Learned helplessness describes reduced attempts to act after repeated experiences of uncontrollability. Research on active coping highlights the prefrontal cortex in detecting and using control. The practical point: find a change you can test instead of assuming the outcome is fixed.</p>
+    <div class="label">Try it · you got a 62 on your first chem midterm</div>
+    <div class="scenario"><div class="answers" data-quiz="coping"><button class="answer" data-choice="helpless">A. "I'm just not a chemistry person."</button><button class="answer" data-choice="active" data-correct>B. Review the exam, go to office hours, and change one part of my study routine.</button><button class="answer" data-choice="avoid">C. Avoid chemistry until the next exam.</button></div><div class="feedback" aria-live="polite"></div>
+      <div class="fig"><svg id="copeFig" role="img" aria-label="Possible grade paths across four exams for each response"></svg></div>
+      <p class="note">Illustrative paths, not predictions. The point is the direction each choice tends to push.</p></div>
+    <div class="move"><b>The playbook move</b>After a disappointing grade, choose one controllable next step: diagnose the missed questions, go to office hours, start practice earlier, or compare approaches with a classmate. Small experiments tell you what works.</div></div></article>
+  <section class="workshop" aria-labelledby="u8-lab-title"><div class="workshop-head"><div><div class="label">Field exercise · Unit 8</div><h3 id="u8-lab-title">Respond under pressure.</h3><p>Follow one difficult day from an anxious exam to a disappointing grade. Choose actions you can control and notice what the science does, and does not, predict.</p></div><span class="workshop-count" id="u8LabCount"></span></div><div id="u8Lab"></div></section>
 </section>
 
 <!-- PLAN -->
 <section class="panel wrap" id="p-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
-  <div class="section"><div class="planbox">
-    <div class="head"><div class="kicker">Make it yours</div><div><h2>Your personal study playbook.</h2><p>Select the moves you want to try next week. Your plan builds as you choose, and it's saved in this browser.</p></div></div>
-    <div class="opts" id="planOptions"></div>
-    <div class="planout"><h3>Your next-week plan</h3><p class="note" style="margin:0">Keep it small enough to follow through.</p><ol id="planList"></ol><div class="pills" style="align-items:center"><button class="pill" id="copyPlan">Copy plan</button><span id="copyStatus" class="note" style="margin:0"></span></div></div>
-  </div></div>
+  <div class="section"><div class="planbox">
+    <div class="head"><div class="kicker">Make it yours</div><div><h2>Your personal study playbook.</h2><p>Select the moves you want to try next week. Your plan builds as you choose, and it's saved in this browser.</p></div></div>
+    <div class="opts" id="planOptions"></div>
+    <div class="planout"><h3>Your next-week plan</h3><p class="note" style="margin:0">Keep it small enough to follow through.</p><ol id="planList"></ol><div class="field-notes"><h4>Your field notes</h4><ul id="fieldNotes"></ul></div><div class="pills" style="align-items:center"><button class="pill" id="copyPlan">Copy plan</button><span id="copyStatus" class="note" style="margin:0"></span></div></div>
+  </div></div>
 </section>
 
 <!-- CHALLENGE -->
 <section class="panel wrap" id="p-challenge" role="tabpanel" aria-labelledby="t-challenge" hidden>
-  <div class="section">
-    <div class="head"><div class="kicker">Check what stuck</div><div><h2>The first-year challenge.</h2><p>Eight campus situations, mixed across all four units. Pick the response that best matches the learning science, then use your misses as a study guide.</p></div></div>
-    <div class="quiz" id="quiz"></div>
-  </div>
+  <div class="section">
+    <div class="head"><div class="kicker">Check what stuck</div><div><h2>The first-year challenge.</h2><p>Eight campus situations, mixed across all four units. Pick the response that best matches the learning science, then use your misses as a study guide.</p></div></div>
+    <div class="quiz" id="quiz"></div>
+  </div>
 </section>
 
 <!-- SOURCES -->
 <section class="panel wrap" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
-  <div class="section">
-    <div class="head"><div class="kicker">Source sheet</div><div><h2>Where the science comes from.</h2><p>Concepts are drawn from Units 5–8. The outside references support the course material; the unit lecture references are placeholders to replace with the exact slide titles from your section.</p></div></div>
-    <div class="scroll"><table><thead><tr><th>Concept</th><th>Unit</th><th>How it appears</th><th>Reference</th></tr></thead><tbody id="srcBody"></tbody></table></div>
-    <p class="srcnote"><b>Before submitting:</b> confirm each concept against your NSCI 222 notes and replace the Unit 5–8 placeholders with the exact lecture or slide references.</p>
-  </div>
+  <div class="section">
+    <div class="head"><div class="kicker">Source sheet</div><div><h2>Where the science comes from.</h2><p>Each concept below is tied to the course slides. The examples turn those ideas into study decisions; they are teaching scenarios, not measurements of your performance.</p></div></div>
+    <div class="scroll"><table><thead><tr><th>Concept</th><th>Unit</th><th>How it appears</th><th>Reference</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+    <p class="srcnote">Slide numbers refer to PDF pages in the NSCI 222 Unit 5–8 decks. The separate <a href="source-sheet.pdf" target="_blank" rel="noopener">one-page source sheet</a> has the concise concept map.</p>
+  </div>
 </section>
 
 <div class="wrap"><nav class="pager" id="pager" aria-label="Previous and next section"></nav></div>
@@ -465,17 +494,18 @@ const $=id=>document.getElementById(id);
 const FIGS=[];
 const TABS=[
  {id:'start',label:'Start here',title:'Start here'},
- {id:'u5',label:'Habits',num:'U5',title:'Why you do what you do',concepts:['schedule','prediction']},
- {id:'u6',label:'Transfer',num:'U6',title:'Learning beyond the classroom',concepts:['transfer','concepts']},
- {id:'u7',label:'Memory',num:'U7',title:'How to actually remember things',concepts:['encoding','consolidation','retrieval']},
- {id:'u8',label:'Stress',num:'U8',title:'Your brain under pressure',concepts:['arousal','bla','coping']},
+ {id:'u5',label:'Habits',num:'U5',title:'Why you do what you do',concepts:['schedule','prediction'],lab:'u5lab'},
+ {id:'u6',label:'Transfer',num:'U6',title:'Learning beyond the classroom',concepts:['transfer','concepts'],lab:'u6lab'},
+ {id:'u7',label:'Memory',num:'U7',title:'How to actually remember things',concepts:['encoding','consolidation','retrieval'],lab:'u7lab'},
+ {id:'u8',label:'Stress',num:'U8',title:'Your brain under pressure',concepts:['arousal','bla','coping'],lab:'u8lab'},
  {id:'plan',label:'Your plan',title:'Your plan'},
  {id:'challenge',label:'Challenge',title:'The challenge'},
  {id:'sources',label:'Sources',title:'Sources'}];
-const ALL=['profile','schedule','prediction','transfer','concepts','encoding','consolidation','retrieval','arousal','bla','coping','plan','quiz'];
+const ALL=['profile','schedule','prediction','transfer','concepts','encoding','consolidation','retrieval','arousal','bla','coping','u5lab','u6lab','u7lab','u8lab','plan','quiz'];
 const KEY='fyp-v1';
-let S={seen:[],plan:[],profile:null};
+let S={seen:[],plan:[],profile:null,notes:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
+if(!S.notes||typeof S.notes!=='object')S.notes={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
 /* tabs */
@@ -483,16 +513,16 @@ $('tabs').innerHTML=TABS.map(t=>'<button class="tab" role="tab" id="t-'+t.id+'" 
 $('tiles').innerHTML=TABS.filter(t=>t.num).map((t,i)=>'<button class="tile" data-go="'+t.id+'" data-tile="'+t.id+'"><span class="num">Chapter '+(i+1)+' · Unit '+t.num.slice(1)+'</span><strong>'+t.title+'</strong><small><span>'+t.concepts.length+' concepts</span><b data-count="'+t.id+'"></b></small></button>').join('');
 let cur='start';
 function show(id,focus){
-  if(!TABS.some(t=>t.id===id))id='start';
-  cur=id;
-  TABS.forEach(t=>{const on=t.id===id;$('p-'+t.id).hidden=!on;const b=$('t-'+t.id);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
-  $('t-'+id).scrollIntoView({block:'nearest',inline:'nearest'});
-  const i=TABS.findIndex(t=>t.id===id),p=TABS[i-1],n=TABS[i+1];
-  $('pager').innerHTML=(p?'<button data-go="'+p.id+'"><small>← Previous</small><strong>'+(p.num?p.num+' · ':'')+p.title+'</strong></button>':'')+(n?'<button class="next" data-go="'+n.id+'"><small>Next →</small><strong>'+(n.num?n.num+' · ':'')+n.title+'</strong></button>':'');
-  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
-  window.scrollTo(0,0);
-  FIGS.forEach(f=>f());
-  if(focus)$('t-'+id).focus();
+  if(!TABS.some(t=>t.id===id))id='start';
+  cur=id;
+  TABS.forEach(t=>{const on=t.id===id;$('p-'+t.id).hidden=!on;const b=$('t-'+t.id);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  $('t-'+id).scrollIntoView({block:'nearest',inline:'nearest'});
+  const i=TABS.findIndex(t=>t.id===id),p=TABS[i-1],n=TABS[i+1];
+  $('pager').innerHTML=(p?'<button data-go="'+p.id+'"><small>← Previous</small><strong>'+(p.num?p.num+' · ':'')+p.title+'</strong></button>':'')+(n?'<button class="next" data-go="'+n.id+'"><small>Next →</small><strong>'+(n.num?n.num+' · ':'')+n.title+'</strong></button>':'');
+  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
+  FIGS.forEach(f=>f());
+  if(focus)$('t-'+id).focus();
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go);}});
 $('tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>t.id===cur);if(e.key==='ArrowRight'&&i<TABS.length-1)show(TABS[i+1].id,1);if(e.key==='ArrowLeft'&&i>0)show(TABS[i-1].id,1);});
@@ -500,27 +530,66 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t
 
 /* progress */
 function paint(){
-  const n=S.seen.length;$('progressFill').style.width=(n/ALL.length*100)+'%';$('progressText').textContent=n+' / '+ALL.length+' explored';
-  document.querySelectorAll('.concept').forEach(c=>c.classList.toggle('done',S.seen.includes(c.dataset.concept)));
-  TABS.forEach(t=>{const keys=t.concepts||(t.id==='start'?['profile']:t.id==='challenge'?['quiz']:t.id==='plan'?['plan']:[]);const d=keys.length&&keys.every(k=>S.seen.includes(k));$('t-'+t.id).classList.toggle('done',!!d);
-    if(t.concepts){const k=t.concepts.filter(c=>S.seen.includes(c)).length;document.querySelector('[data-count="'+t.id+'"]').textContent=k?k+' of '+t.concepts.length+' tried':'';document.querySelector('[data-tile="'+t.id+'"]').classList.toggle('done',d);}});
+  const n=S.seen.length;$('progressFill').style.width=(n/ALL.length*100)+'%';$('progressText').textContent=n+' / '+ALL.length+' explored';
+  document.querySelectorAll('.concept').forEach(c=>c.classList.toggle('done',S.seen.includes(c.dataset.concept)));
+  TABS.forEach(t=>{const keys=t.concepts?[...t.concepts,t.lab]:(t.id==='start'?['profile']:t.id==='challenge'?['quiz']:t.id==='plan'?['plan']:[]);const d=keys.length&&keys.every(k=>S.seen.includes(k));$('t-'+t.id).classList.toggle('done',!!d);
+    if(t.concepts){const k=t.concepts.filter(c=>S.seen.includes(c)).length;document.querySelector('[data-count="'+t.id+'"]').textContent=k?k+' of '+t.concepts.length+' tried':'';document.querySelector('[data-tile="'+t.id+'"]').classList.toggle('done',d);}});
 }
 function mark(k){if(!S.seen.includes(k)){S.seen.push(k);save();paint();}}
+
+/* Each chapter ends with a short application exercise. A saved action carries into the plan. */
+const LABS={
+ u5:{note:'Name one study block this week, its planned reward, and where your phone will be.',steps:[
+  {scene:'You finish a short set of five problems and take a break every time you finish the fifth.',question:'What determines when the reward arrives?',options:['A fixed number of completed problems','An unpredictable number of completed problems','An unpredictable amount of time'],answer:0,why:'Fixed ratio: the break follows every fifth response. The number of responses is the rule.'},
+  {scene:'In this simulation, each group-chat check has a chance of revealing a useful reply. You cannot tell which check will pay off.',question:'Which schedule does this simulation resemble?',options:['Fixed ratio','Variable ratio','Fixed interval'],answer:1,why:'Variable ratio: the number of checks before a payoff varies. Real notifications can follow different schedules; this example describes the simulated checks.'},
+  {scene:'Canvas posts an announcement at unpredictable times. The first time you check after a new post, you see it.',question:'What is unpredictable here?',options:['The number of checks required','The time until an update becomes available','The length of your study break'],answer:1,why:'Variable interval: time until a new post varies, and the next check after it appears reveals it. The distinction is whether time or response count controls availability.'}]},
+ u6:{note:'Name two types of problems you will mix, and the clue that distinguishes them.',steps:[
+  {scene:'A chemistry question asks what happens after more product is added to a system at equilibrium.',question:'Which clue tells you what kind of reasoning to use?',options:['The word “chemistry”','A disturbance to a system at equilibrium','The length of the question'],answer:1,why:'The disturbance and equilibrium are the consequential features. Surface wording can change while the method stays the same.'},
+  {scene:'You have worked many acid-base problems. The exam asks about acetic acid mixed with sodium acetate.',question:'Which feature helps you recognize a buffer problem?',options:['A weak acid with its conjugate base','Two chemical names in one sentence','Any solution containing sodium'],answer:0,why:'A weak acid plus its conjugate base is the defining relation here. That feature transfers to new examples.'},
+  {scene:'Two diagrams look different but ask for the same causal relationship.',question:'What practice would best prepare you for that change?',options:['Memorize the picture in the notes','Compare examples and explain the shared relationship','Repeat one worked example until it feels familiar'],answer:1,why:'Comparing varied examples helps you separate the underlying relationship from incidental details.'}]},
+ u7:{note:'Write when you will do your next closed-notes recall and when you will revisit the material.',steps:[
+  {scene:'You have read a lecture summary twice. It feels familiar, but you cannot explain it without looking.',question:'What is the most informative next move?',options:['Read it a third time','Close the notes and explain it from memory, then check','Highlight more sentences'],answer:1,why:'Retrieval practice tests whether you can produce the idea. Checking afterward gives you useful feedback on what is missing.'},
+  {scene:'Your exam is next Tuesday. You can spend one long block on Monday or three shorter blocks across the week.',question:'Which plan gives you more chances to retrieve after a delay?',options:['One Monday cram session','Short blocks on Thursday, Saturday and Monday','Only reading the notes on Tuesday morning'],answer:1,why:'Separated sessions let you retrieve after some forgetting has occurred. That is the useful difficulty spacing creates.'},
+  {scene:'At midnight, you have one more chapter to review and an 8 a.m. exam.',question:'Which choice protects both consolidation and next-day attention?',options:['Study until 4 a.m. regardless of sleep','Set a stop time, sleep, and review a brief cue sheet in the morning','Replace sleep with coffee'],answer:1,why:'Sleep supports memory processes and attention. A short morning check can target gaps without giving up most of the night.'}]},
+ u8:{note:'Write one reset you can use under pressure and one action you can take after a setback.',steps:[
+  {scene:'You blank on the first question of a difficult exam. Your breathing is fast and you feel stuck.',question:'What helps you regain enough control to continue?',options:['Decide the exam is already lost','Slow your exhale, move to a manageable question, and return later','Keep staring at the same question'],answer:1,why:'A brief reset and a manageable action can lower interference and restore task focus. It does not guarantee a score.'},
+  {scene:'You vividly remember being called on in seminar weeks ago.',question:'What should you infer about the memory?',options:['Every detail must be accurate','Emotion may strengthen some parts, while details can still be wrong','Stress always improves learning'],answer:1,why:'Emotionally significant material can receive a memory boost, but vividness is not proof that every detail is accurate.'},
+  {scene:'You get a low grade on the first chemistry exam.',question:'Which response tests whether a change is possible?',options:['Assume one grade proves you cannot learn chemistry','Avoid the course until the next exam','Review missed questions, ask for help, and try a new study method'],answer:2,why:'One result is information, not learned helplessness. A specific change gives you evidence about what is within your control.'}]}
+};
+function lab(id){
+ const data=LABS[id],root=$(id+'Lab'),count=$(id+'LabCount');let step=S.notes[id]?data.steps.length:0,correct=S.notes[id]?null:0;
+ function render(){
+  if(step>=data.steps.length){
+   count.textContent='3 of 3 decisions';
+   root.innerHTML='<div class="lab-card"><div class="lab-step">'+(correct===null?'Your field note is saved':'Exercise complete · '+correct+' of 3 reasoned choices')+'</div><h4>Make one move this week.</h4><p>Your answer will appear in Your plan and stay in this browser.</p><label for="'+id+'Note">'+data.note+'</label><textarea class="lab-note" id="'+id+'Note" maxlength="180"></textarea><button class="btn lab-next" id="'+id+'Save">Save my move</button><p class="lab-saved" id="'+id+'Saved" aria-live="polite"></p><button class="reset" id="'+id+'Again">Practice again</button></div>';
+   $(id+'Note').value=S.notes[id]||'';
+   $(id+'Save').onclick=()=>{const value=$(id+'Note').value.trim();if(!value){$(id+'Saved').textContent='Write one specific action first.';$(id+'Note').focus();return;}S.notes[id]=value;save();mark(id+'lab');plan();$(id+'Saved').textContent='Saved to Your plan.';};
+   $(id+'Again').onclick=()=>{step=0;correct=0;render();};return;
+  }
+  const item=data.steps[step];count.textContent=(step+1)+' of '+data.steps.length+' decisions';
+  root.innerHTML='<div class="lab-card"><div class="lab-step">Situation '+(step+1)+' of '+data.steps.length+'</div><p>'+item.scene+'</p><h4>'+item.question+'</h4><div class="lab-options">'+item.options.map((option,i)=>'<button class="lab-option" data-choice="'+i+'">'+option+'</button>').join('')+'</div><div class="lab-feedback" hidden aria-live="polite"></div><button class="btn lab-next" hidden>Continue to next situation</button></div>';
+  const buttons=root.querySelectorAll('.lab-option'),feedback=root.querySelector('.lab-feedback'),next=root.querySelector('.lab-next');
+  buttons.forEach(button=>button.onclick=()=>{const chosen=+button.dataset.choice;if(chosen===item.answer)correct++;buttons.forEach((b,i)=>{b.disabled=true;if(i===item.answer)b.classList.add('correct');});if(chosen!==item.answer)button.classList.add('incorrect');feedback.textContent=(chosen===item.answer?'Yes. ':'Try this reasoning: ')+item.why;feedback.hidden=false;next.hidden=false;next.focus();});
+  next.onclick=()=>{step++;render();};
+ }
+ render();
+}
+Object.keys(LABS).forEach(lab);
 
 /* profile */
 const placeName={davis:'Davis Library',room:'your room',coffee:'the coffee shop',anywhere:'your study spot'};
 const go=(id,t)=>'<a href="#'+id+'" data-go="'+id+'">'+t+'</a>';
 function profile(v){
-  const tips=[];let head;
-  if(v.c==='focus'){head='Build a study block that protects your attention.';tips.push('Try one 25-minute block at '+placeName[v.p]+' with your phone out of reach. '+go('u5','See Unit 5'));}
-  if(v.c==='memory'){head='Shift from seeing the material to retrieving it.';tips.push('After a short review, close your notes and write what you remember. '+go('u7','See Unit 7'));}
-  if(v.c==='stress'){head='Lower the pressure enough to take the next step.';tips.push('Use a short reset: slow your exhale, close extra tabs, and begin with one manageable question. '+go('u8','See Unit 8'));tips.push('Do a timed practice question before the exam so the format feels familiar.');}
-  if(v.c==='motivation'){head='Make starting easier and the reward predictable.';tips.push('Pick a tiny first action, like opening the problem set and doing one question, then a planned break. '+go('u5','See Unit 5'));}
-  if(v.h==='reread')tips.push('Keep rereading as a first pass, then add self-testing so you practice recall.');
-  if(v.h==='cram')tips.push('Move one topic into three shorter sessions across the week and protect sleep. '+go('u7','See Unit 7'));
-  if(v.h==='avoid')tips.push('Use a five-minute start and pick one controllable action, like one question for office hours. '+go('u8','See Unit 8'));
-  if(v.h==='practice')tips.push('Keep practicing, and mix problem types once you know the basics. '+go('u6','See Unit 6'));
-  $('profileText').textContent=head;$('profileTips').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('');$('profileResult').hidden=false;
+  const tips=[];let head;
+  if(v.c==='focus'){head='Build a study block that protects your attention.';tips.push('Try one 25-minute block at '+placeName[v.p]+' with your phone out of reach. '+go('u5','See Unit 5'));}
+  if(v.c==='memory'){head='Shift from seeing the material to retrieving it.';tips.push('After a short review, close your notes and write what you remember. '+go('u7','See Unit 7'));}
+  if(v.c==='stress'){head='Lower the pressure enough to take the next step.';tips.push('Use a short reset: slow your exhale, close extra tabs, and begin with one manageable question. '+go('u8','See Unit 8'));tips.push('Do a timed practice question before the exam so the format feels familiar.');}
+  if(v.c==='motivation'){head='Make starting easier and the reward predictable.';tips.push('Pick a tiny first action, like opening the problem set and doing one question, then a planned break. '+go('u5','See Unit 5'));}
+  if(v.h==='reread')tips.push('Keep rereading as a first pass, then add self-testing so you practice recall.');
+  if(v.h==='cram')tips.push('Move one topic into three shorter sessions across the week and protect sleep. '+go('u7','See Unit 7'));
+  if(v.h==='avoid')tips.push('Use a five-minute start and pick one controllable action, like one question for office hours. '+go('u8','See Unit 8'));
+  if(v.h==='practice')tips.push('Keep practicing, and mix problem types once you know the basics. '+go('u6','See Unit 6'));
+  $('profileText').textContent=head;$('profileTips').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('');$('profileResult').hidden=false;
 }
 $('makeProfile').onclick=()=>{const val=n=>document.querySelector('input[name="'+n+'"]:checked').value;S.profile={c:val('challenge'),h:val('habit'),p:val('place')};save();profile(S.profile);mark('profile');$('profileResult').scrollIntoView({behavior:'smooth',block:'nearest'});};
 if(S.profile){[['challenge','c'],['habit','h'],['place','p']].forEach(([n,k])=>{const r=document.querySelector('input[name="'+n+'"][value="'+S.profile[k]+'"]');if(r)r.checked=true;});profile(S.profile);}
@@ -532,8 +601,8 @@ const FB={
  bla:{ok:'Right. An emotionally significant event is more likely to get a consolidation boost through the amygdala, including the BLA. That still does not guarantee every detail is accurate.',no:'A routine walk carries little emotional significance. The BLA boost is linked to emotionally arousing events. Try the other option.'},
  coping:{helpless:'That treats one result as a fixed limit. A grade is information about this attempt, not a verdict on your ability.',active:'Active coping. You picked actions within your control and set up a test of a new approach. Office hours turn the grade into useful information.',avoid:'Avoidance lowers discomfort now, but it keeps you from finding out what changes would improve the next result.'}};
 document.querySelectorAll('[data-quiz]').forEach(g=>{const k=g.dataset.quiz,fb=g.nextElementSibling;g.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{
-  g.querySelectorAll('.answer').forEach(x=>x.classList.remove('ok','no'));const ok=b.hasAttribute('data-correct');b.classList.add(ok?'ok':'no');
-  fb.textContent=b.dataset.choice?FB[k][b.dataset.choice]:FB[k][ok?'ok':'no'];mark(k);});});
+  g.querySelectorAll('.answer').forEach(x=>x.classList.remove('ok','no'));const ok=b.hasAttribute('data-correct');b.classList.add(ok?'ok':'no');
+  fb.textContent=b.dataset.choice?FB[k][b.dataset.choice]:FB[k][ok?'ok':'no'];mark(k);});});
 /* figure helper: draws at real pixel width, redraws on resize */
 function fig(id,h,draw){const s=$(id);const r=()=>{const W=Math.round(s.parentElement.clientWidth);if(!W)return;s.setAttribute('viewBox','0 0 '+W+' '+h);s.setAttribute('height',h);s.innerHTML=draw(W,h);};const ro=new ResizeObserver(r);ro.observe(s.parentElement);FIGS.push(r);return r;}
 const T=(x,y,t,a,c)=>'<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(c?' class="'+c+'"':'')+'>'+t+'</text>';
@@ -542,11 +611,11 @@ const T=(x,y,t,a,c)=>'<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+(
 let sc=0,sr=0,pc=0,pr=0,dry=0,maxDry=0;const sD=[],pD=[];
 function dots(id,arr){$(id).innerHTML=arr.slice(-60).map(r=>'<i'+(r?' class="r"':'')+'></i>').join('');}
 function study(n){for(let k=0;k<n;k++){sc++;const r=!(sc%5);if(r)sr++;sD.push(r);}const r=sc%5;
-  $('studyMsg').textContent=r?(5-r)+' more until the predictable reward.':'Reward earned. Take the planned break, then start a new set.';
-  $('studyMeter').style.width=(r||5)/5*100+'%';$('studyCount').textContent=(r||5)+' / 5 questions';$('studyReward').textContent=sr+(sr===1?' reward':' rewards');dots('studyDots',sD);mark('schedule');}
+  $('studyMsg').textContent=r?(5-r)+' more until the predictable reward.':'Reward earned. Take the planned break, then start a new set.';
+  $('studyMeter').style.width=(r||5)/5*100+'%';$('studyCount').textContent=(r||5)+' / 5 questions';$('studyReward').textContent=sr+(sr===1?' reward':' rewards');dots('studyDots',sD);mark('schedule');}
 function phone(n){let hit=false;for(let k=0;k<n;k++){pc++;const r=Math.random()<.3;pD.push(r);if(r){pr++;dry=0;hit=true;}else{dry++;maxDry=Math.max(maxDry,dry);}}
-  $('phoneMsg').textContent=dry===0?'A new notification! The reward arrived this time.':dry+(dry===1?' check':' checks')+' in a row with nothing new.'+(maxDry>=4?' Longest dry streak: '+maxDry+'. Still tempted? That pull is the variable-ratio effect.':' Maybe the next one?');
-  $('phoneMeter').style.width=(pr/pc*100)+'%';$('phoneCount').textContent=pc+(pc===1?' check':' checks');$('phoneReward').textContent=pr+(pr===1?' hit':' hits');dots('phoneDots',pD);mark('schedule');}
+  $('phoneMsg').textContent=dry===0?'A new post appeared on this check.':dry+(dry===1?' check':' checks')+' in a row with nothing new.'+(maxDry>=4?' Longest dry streak: '+maxDry+'. Still tempted to check?':' Maybe the next one?');
+  $('phoneMeter').style.width=(pr/pc*100)+'%';$('phoneCount').textContent=pc+(pc===1?' check':' checks');$('phoneReward').textContent=pr+(pr===1?' hit':' hits');dots('phoneDots',pD);mark('schedule');}
 $('studyTap').onclick=()=>study(1);$('study10').onclick=()=>study(10);$('phoneTap').onclick=()=>phone(1);$('phone10').onclick=()=>phone(10);
 dots('studyDots',sD);dots('phoneDots',pD);
 
@@ -557,24 +626,24 @@ function pills(group,fn){const g=document.querySelector('[data-group="'+group+'"
 const DA=[[0,66,'Before learning, the reward is a surprise. The neuron bursts when it arrives: a positive prediction error. Better than expected, so learn.'],[66,0,'After learning, the cue predicts the reward. The burst moves to the cue, and the reward itself changes nothing: no error, nothing new to learn.'],[66,-26,'The cue promised a reward that never came. Activity dips below baseline at the expected moment: a negative prediction error, and the expectation gets revised down.']];
 let da=0;
 const daFig=fig('daFig',200,(W,H)=>{const L=14,R=W-14,base=H-62,c=L+(R-L)*.3,rw=L+(R-L)*.72,[A,B]=DA[da];let d='';
-  for(let x=L;x<=R;x+=3){const g=u=>Math.exp(-(((x-u)/11)**2));const n=(Math.sin(x*.9)+Math.sin(x*.37))*1.5;d+=(x===L?'M':'L')+x+' '+(base-A*g(c)-B*g(rw)+n).toFixed(1);}
-  let s='<line x1="'+L+'" x2="'+R+'" y1="'+base+'" y2="'+base+'" stroke="var(--line)"/>'+T(L,base-8,'baseline');
-  [[c,'Cue: the bell rings'],[rw,'Reward time']].forEach(([x,t])=>{s+='<line x1="'+x+'" x2="'+x+'" y1="14" y2="'+(H-30)+'" stroke="var(--line)" stroke-dasharray="4 4"/>'+T(x,H-12,t,'middle','k');});
-  s+='<path d="'+d+'" pathLength="1" class="drawn" fill="none" stroke="var(--wine)" stroke-width="2.5" stroke-linejoin="round"/>';
-  if(A)s+=T(c+16,base-A+6,'burst');if(B>0)s+=T(rw+16,base-B+6,'burst');if(B<0)s+=T(rw+16,base-B+4,'dip');return s;});
+  for(let x=L;x<=R;x+=3){const g=u=>Math.exp(-(((x-u)/11)**2));const n=(Math.sin(x*.9)+Math.sin(x*.37))*1.5;d+=(x===L?'M':'L')+x+' '+(base-A*g(c)-B*g(rw)+n).toFixed(1);}
+  let s='<line x1="'+L+'" x2="'+R+'" y1="'+base+'" y2="'+base+'" stroke="var(--line)"/>'+T(L,base-8,'baseline');
+  [[c,'Cue: the bell rings'],[rw,'Reward time']].forEach(([x,t])=>{s+='<line x1="'+x+'" x2="'+x+'" y1="14" y2="'+(H-30)+'" stroke="var(--line)" stroke-dasharray="4 4"/>'+T(x,H-12,t,'middle','k');});
+  s+='<path d="'+d+'" pathLength="1" class="drawn" fill="none" stroke="var(--wine)" stroke-width="2.5" stroke-linejoin="round"/>';
+  if(A)s+=T(c+16,base-A+6,'burst');if(B>0)s+=T(rw+16,base-B+6,'burst');if(B<0)s+=T(rw+16,base-B+4,'dip');return s;});
 pills('da',b=>{da=+b.dataset.da;daFig();$('daText').textContent=DA[da][2];mark('prediction');});
 $('daText').textContent=DA[0][2];
 
 /* U6 gradient */
 let gm=0;const GF=[x=>.95*Math.exp(-((x/.55)**2)),x=>.8*Math.exp(-((x/1.2)**2))];
 const gradFig=fig('gradFig',220,(W,H)=>{const L=40,R=W-16,Tp=14,B=H-48,X=x=>L+x*(R-L),Y=v=>B-v*(B-Tp);let s='';
-  [0,.5,1].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v*100,'end');});
-  [[0,'Homework'],[.6,'Exam twist']].forEach(([x,t],i)=>{s+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+Tp+'" y2="'+B+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>'+T(X(x),B+16,t,i?'middle':'start','k');});
-  s+=T(L,H-6,'Looks like practice → looks new');
-  GF.forEach((f,k)=>{let d='';for(let x=0;x<=1.001;x+=.02)d+=(x?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);const on=k===gm,col=k?'var(--green)':'var(--wine)';
-    s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(on?3.5:2)+'" '+(on?'':'stroke-dasharray="5 5" opacity=".45"')+'/>';
-    const lx=k?.86:.2;s+='<text x="'+X(lx)+'" y="'+(Y(f(lx))-10)+'" class="k" style="fill:'+col+'">'+(k?'Mixed':'Blocked')+'</text>';});
-  const v=GF[gm](.6);s+='<circle cx="'+X(.6)+'" cy="'+Y(v)+'" r="7" fill="'+(gm?'var(--green)':'var(--wine)')+'" stroke="var(--white)" stroke-width="3"/>'+T(X(.6)+12,Y(v)-8,Math.round(v*100),null,'k');return s;});
+  [0,.5,1].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v*100,'end');});
+  [[0,'Homework'],[.6,'Exam twist']].forEach(([x,t],i)=>{s+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="'+Tp+'" y2="'+B+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>'+T(X(x),B+16,t,i?'middle':'start','k');});
+  s+=T(L,H-6,'Looks like practice → looks new');
+  GF.forEach((f,k)=>{let d='';for(let x=0;x<=1.001;x+=.02)d+=(x?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);const on=k===gm,col=k?'var(--green)':'var(--wine)';
+    s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(on?3.5:2)+'" '+(on?'':'stroke-dasharray="5 5" opacity=".45"')+'/>';
+    const lx=k?.86:.2;s+='<text x="'+X(lx)+'" y="'+(Y(f(lx))-10)+'" class="k" style="fill:'+col+'">'+(k?'Mixed':'Blocked')+'</text>';});
+  const v=GF[gm](.6);s+='<circle cx="'+X(.6)+'" cy="'+Y(v)+'" r="7" fill="'+(gm?'var(--green)':'var(--wine)')+'" stroke="var(--white)" stroke-width="3"/>'+T(X(.6)+12,Y(v)-8,Math.round(v*100),null,'k');return s;});
 const GT=['Blocked practice peaks on problems that look like the homework, then drops fast once the surface changes. On the exam twist: about ','Mixed practice starts a little lower, because it feels harder, but falls off slowly: you learned which features matter. On the exam twist: about '];
 function gradText(){$('gradText').textContent=GT[gm]+Math.round(GF[gm](.6)*100)+'.';}
 pills('grad',b=>{gm=+b.dataset.g;gradFig();gradText();mark('transfer');});gradText();
@@ -583,13 +652,13 @@ pills('grad',b=>{gm=+b.dataset.g;gradFig();gradText();mark('transfer');});gradTe
 const MQ=[['A mixture at equilibrium has [N₂] = 0.5 M and [H₂] = 1.5 M. Find Kc.','eq','"at equilibrium" and Kc'],['What is the pH of 0.01 M HCl?','ab','pH, and HCl is a strong acid'],['Doubling [A] doubles the rate. What is the order in A?','kin','the rate changes with concentration'],['You add more product to the flask. Which way does the reaction shift?','eq','a shift after a disturbance: Le Châtelier'],['A first-order reaction has k = 0.10 s⁻¹. Find its half-life.','kin','half-life and a rate constant'],['You mix acetic acid with sodium acetate. What kind of solution forms?','ab','a weak acid plus its conjugate base: a buffer']];
 const MN={eq:'Equilibrium',ab:'Acid-base',kin:'Kinetics'};let mi=0,mres=[];
 function method(){$('mTally').innerHTML=MQ.map((_,i)=>'<i class="'+(mres[i]===undefined?'':mres[i]?'ok':'no')+'"></i>').join('');
-  const opts=$('mOpts').querySelectorAll('.pill');
-  if(mi>=MQ.length){const s=mres.filter(Boolean).length;$('mQ').textContent=s+' of '+MQ.length+' spotted.';opts.forEach(b=>b.hidden=true);$('mFb').innerHTML='Naming the problem type before solving is exactly the skill blocked practice never trains. <button class="reset" id="mAgain">Play again</button>';$('mAgain').onclick=methodReset;return;}
-  $('mQ').textContent=MQ[mi][0];opts.forEach(b=>{b.hidden=false;b.disabled=false;b.classList.remove('active');});$('mFb').textContent='';}
+  const opts=$('mOpts').querySelectorAll('.pill');
+  if(mi>=MQ.length){const s=mres.filter(Boolean).length;$('mQ').textContent=s+' of '+MQ.length+' spotted.';opts.forEach(b=>b.hidden=true);$('mFb').innerHTML='Naming the problem type before solving is exactly the skill blocked practice never trains. <button class="reset" id="mAgain">Play again</button>';$('mAgain').onclick=methodReset;return;}
+  $('mQ').textContent=MQ[mi][0];opts.forEach(b=>{b.hidden=false;b.disabled=false;b.classList.remove('active');});$('mFb').textContent='';}
 $('mOpts').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{const Q=MQ[mi],ok=b.dataset.m===Q[1];mres[mi]=ok;
-  $('mOpts').querySelectorAll('.pill').forEach(x=>x.disabled=true);b.classList.add('active');
-  $('mFb').innerHTML=(ok?'<b>Yes.</b> ':'<b>It\'s '+MN[Q[1]]+'.</b> ')+'The clue: '+Q[2]+'. <button class="reset" id="mNext">'+(mi<MQ.length-1?'Next problem':'See score')+'</button>';
-  $('mNext').onclick=()=>{mi++;method();};$('mNext').focus();mark('transfer');method_tally();});
+  $('mOpts').querySelectorAll('.pill').forEach(x=>x.disabled=true);b.classList.add('active');
+  $('mFb').innerHTML=(ok?'<b>Yes.</b> ':'<b>It\'s '+MN[Q[1]]+'.</b> ')+'The clue: '+Q[2]+'. <button class="reset" id="mNext">'+(mi<MQ.length-1?'Next problem':'See score')+'</button>';
+  $('mNext').onclick=()=>{mi++;method();};$('mNext').focus();mark('transfer');method_tally();});
 function method_tally(){$('mTally').innerHTML=MQ.map((_,i)=>'<i class="'+(mres[i]===undefined?'':mres[i]?'ok':'no')+'"></i>').join('');}
 function methodReset(){mi=0;mres=[];method();}
 method();
@@ -598,11 +667,11 @@ method();
 const SORT=[['Your first night in the dorm, when the fire alarm went off at 2 a.m.','Dorm fire alarm','E','a specific night you lived through'],['Raleigh is the capital of North Carolina.','Raleigh is the capital','S','a fact, with no memory of when you learned it'],['Where you were when the acceptance email arrived.','Acceptance email moment','E','a moment with a time and place'],['The hippocampus sits in the temporal lobe.','Hippocampus location','S','general knowledge'],['Meeting your roommate on move-in day.','Meeting your roommate','E','a personal event'],['Knowing what "dopamine" means.','What dopamine means','S','a definition, not an experience'],['The THRIVE session where everyone laughed at the icebreaker.','THRIVE icebreaker','E','an event you were part of'],['UNC was chartered in 1789.','UNC chartered 1789','S','a historical fact you didn\'t live']];
 let si=0,sres=[];
 function sortRender(){$('binE').innerHTML='';$('binS').innerHTML='';sres.forEach(r=>{$('bin'+r.pick).insertAdjacentHTML('beforeend','<span class="'+(r.ok?'':'no')+'">'+SORT[r.i][1]+'</span>');});
-  const opts=$('sOpts').querySelectorAll('.pill');
-  if(si>=SORT.length){const s=sres.filter(r=>r.ok).length;$('sCard').textContent=s+' of '+SORT.length+' sorted correctly.';opts.forEach(b=>b.hidden=true);$('conceptFeedback').innerHTML='The boundary: episodic memories carry a when and a where; semantic ones don\'t. <button class="reset" id="sAgain">Sort again</button>';$('sAgain').onclick=sortReset;return;}
-  opts.forEach(b=>b.hidden=false);$('sCard').textContent=SORT[si][0];}
+  const opts=$('sOpts').querySelectorAll('.pill');
+  if(si>=SORT.length){const s=sres.filter(r=>r.ok).length;$('sCard').textContent=s+' of '+SORT.length+' sorted correctly.';opts.forEach(b=>b.hidden=true);$('conceptFeedback').innerHTML='The boundary: episodic memories carry a when and a where; semantic ones don\'t. <button class="reset" id="sAgain">Sort again</button>';$('sAgain').onclick=sortReset;return;}
+  opts.forEach(b=>b.hidden=false);$('sCard').textContent=SORT[si][0];}
 $('sOpts').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{const it=SORT[si],ok=b.dataset.sort===it[2];sres.push({i:si,pick:b.dataset.sort,ok});
-  $('conceptFeedback').textContent=it[1]+': '+(ok?'right, ':'actually '+(it[2]==='E'?'episodic':'semantic')+', ')+it[3]+'.';si++;sortRender();mark('concepts');});
+  $('conceptFeedback').textContent=it[1]+': '+(ok?'right, ':'actually '+(it[2]==='E'?'episodic':'semantic')+', ')+it[3]+'.';si++;sortRender();mark('concepts');});
 function sortReset(){si=0;sres=[];$('conceptFeedback').textContent='';sortRender();}
 sortRender();
 
@@ -610,38 +679,38 @@ sortRender();
 const NET=[[],['Old Well','lives nearby'],['the Pit','first week','Franklin St','coffee tip']];let lvl=1;
 const encText={1:'Repeating gives you one fragile route: the sound of the name. Try adding a detail or a story.',2:'A personal detail adds routes: Jordan mentioned living near the Old Well. Think of the Old Well, and the name can come back.',3:'A small story ties it all together: Jordan, at the Pit in your first week, recommending a Franklin Street coffee spot. Episodic detail plus meaning gives many ways back.'};
 const netFig=fig('netFig',230,(W,H)=>{const cx=W/2,cy=H/2,rx=Math.min(W*.36,230),ry=H*.36,nodes=[].concat(...NET.slice(0,lvl)),ang=[-150,-30,150,30,-90,90];let s='';
-  const P=nodes.map((t,i)=>{const a=ang[i]*Math.PI/180;return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)*(i>3?1.15:1),t,i];});
-  if(lvl===3)[[2,3],[4,5],[0,4],[1,5]].forEach(([a,b])=>{s+='<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="var(--gold)" stroke-dasharray="3 4"/>';});
-  P.forEach(p=>{s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--green)" stroke-width="2"/>';});
-  if(lvl===1)s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="74" ry="36" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'+T(cx,cy+56,'"Jordan... Jordan... Jordan..."','middle');
-  P.forEach(p=>{const w=p[2].length*7.6+22;s+='<g class="pop" style="animation-delay:'+(p[3]*.06)+'s"><rect x="'+(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+w+'" height="28" rx="14" fill="var(--green2)" stroke="var(--green)"/>'+T(p[0],p[1]+4,p[2],'middle','k')+'</g>';});
-  s+='<rect x="'+(cx-46)+'" y="'+(cy-18)+'" width="92" height="36" rx="4" fill="var(--wine)"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" style="fill:#fff;font:700 17px var(--serif)">Jordan</text>';return s;});
+  const P=nodes.map((t,i)=>{const a=ang[i]*Math.PI/180;return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)*(i>3?1.15:1),t,i];});
+  if(lvl===3)[[2,3],[4,5],[0,4],[1,5]].forEach(([a,b])=>{s+='<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'" stroke="var(--gold)" stroke-dasharray="3 4"/>';});
+  P.forEach(p=>{s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--green)" stroke-width="2"/>';});
+  if(lvl===1)s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="74" ry="36" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'+T(cx,cy+56,'"Jordan... Jordan... Jordan..."','middle');
+  P.forEach(p=>{const w=p[2].length*7.6+22;s+='<g class="pop" style="animation-delay:'+(p[3]*.06)+'s"><rect x="'+(p[0]-w/2)+'" y="'+(p[1]-14)+'" width="'+w+'" height="28" rx="14" fill="var(--green2)" stroke="var(--green)"/>'+T(p[0],p[1]+4,p[2],'middle','k')+'</g>';});
+  s+='<rect x="'+(cx-46)+'" y="'+(cy-18)+'" width="92" height="36" rx="4" fill="var(--wine)"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" style="fill:#fff;font:700 17px var(--serif)">Jordan</text>';return s;});
 pills('encoding',b=>{lvl=+b.dataset.level;netFig();const n=[].concat(...NET.slice(0,lvl)).length;$('encodingValue').textContent=(n||1)+(n>1?' routes':' route');$('encodingFeedback').textContent=encText[lvl];mark('encoding');});
 
 /* U7 sleep slider */
 $('night').innerHTML=Array.from({length:28},()=>'<i></i>').join('');
 function night(stop){const cells=$('night').children;for(let i=0;i<28;i++)cells[i].classList.toggle('s',18+i*.5<stop);
-  const sl=32-stop,st=stop-18,h=Math.floor(stop%24),m=stop%1?':30':':00';
-  $('stopVal').textContent=(h===0?12:h>12?h-12:h)+m+(stop>=24?' a.m.':' p.m.');$('studyHrs').textContent=st+' h';$('sleepHrs').textContent=sl+' h';
-  const mem=Math.min(92,Math.round(10*sl+10)),foc=Math.min(90,Math.round(12.5*sl-15));
-  $('memoryScore').textContent=mem+' / 100';$('memoryMeter').style.width=mem+'%';$('focusScore').textContent=foc+' / 100';$('focusMeter').style.width=foc+'%';
-  $('sleepFeedback').textContent=sl>=7.5?'A full night. Consolidation gets its slow-wave and REM sleep, and you walk in alert. Fewer hours studied, better recall.':sl>=6?'Some sleep lost. You gained study time but cut into late-night REM sleep, and focus starts to slip.':'Every extra hour of study is costing you sleep that would have stabilized what you learned. You will feel prepared and recall less than you expect.';}
+  const sl=32-stop,st=stop-18,h=Math.floor(stop%24),m=stop%1?':30':':00';
+  $('stopVal').textContent=(h===0?12:h>12?h-12:h)+m+(stop>=24?' a.m.':' p.m.');$('studyHrs').textContent=st+' h';$('sleepHrs').textContent=sl+' h';
+  const mem=Math.min(92,Math.round(10*sl+10)),foc=Math.min(90,Math.round(12.5*sl-15));
+  $('memoryScore').textContent=mem+' / 100';$('memoryMeter').style.width=mem+'%';$('focusScore').textContent=foc+' / 100';$('focusMeter').style.width=foc+'%';
+  $('sleepFeedback').textContent=sl>=7.5?'A full night. Consolidation gets its slow-wave and REM sleep, and you walk in alert. Fewer hours studied, better recall.':sl>=6?'Some sleep lost. You gained study time but cut into late-night REM sleep, and focus starts to slip.':'Every extra hour of study is costing you sleep that would have stabilized what you learned. You will feel prepared and recall less than you expect.';}
 $('stopSlider').oninput=e=>{night(+e.target.value);mark('consolidation');};night(28);
 
 /* U7 spacing curve */
 let rev=new Set([7]);
 function retention(t){let S=1.3,last=1;[...rev].sort((a,b)=>a-b).forEach(r=>{if(r<=t){S*=2.3;last=r;}});return Math.exp(-(t-last)/S);}
 const curveFig=fig('curveFig',210,(W,H)=>{const L=40,R=W-14,Tp=14,B=H-34,X=d=>L+(d-1)/13*(R-L),Y=v=>B-v*(B-Tp);let s='';
-  [0,.5,1].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v*100+'%','end');});
-  (W<460?[1,8,14]:[1,4,8,11,14]).forEach(d=>{s+=T(X(d),B+18,'Day '+d,'middle');});
-  [[8,'Exam'],[14,'+1 week']].forEach(([d,t])=>{s+='<line x1="'+X(d)+'" x2="'+X(d)+'" y1="'+Tp+'" y2="'+B+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>';});
-  let d='';for(let t=1;t<=14.001;t+=.05)d+=(t===1?'M':'L')+X(t).toFixed(1)+' '+Y(retention(t)).toFixed(1);
-  s+='<path d="'+d+'" fill="none" stroke="var(--wine)" stroke-width="3" stroke-linejoin="round"/>';
-  [1,...rev].forEach(r=>{s+='<circle cx="'+X(r)+'" cy="'+Y(1)+'" r="5" fill="'+(r===1?'var(--wine)':'var(--gold)')+'"/>';});
-  [8,14].forEach(dd=>{const v=retention(dd);s+='<circle cx="'+X(dd)+'" cy="'+Y(v)+'" r="6" fill="var(--white)" stroke="var(--wine)" stroke-width="2.5"/>'+T(X(dd)-9,Math.max(Tp+12,Y(v)-10),Math.round(v*100)+'%','end','k');});return s;});
+  [0,.5,1].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v*100+'%','end');});
+  (W<460?[1,8,14]:[1,4,8,11,14]).forEach(d=>{s+=T(X(d),B+18,'Day '+d,'middle');});
+  [[8,'Exam'],[14,'+1 week']].forEach(([d,t])=>{s+='<line x1="'+X(d)+'" x2="'+X(d)+'" y1="'+Tp+'" y2="'+B+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>';});
+  let d='';for(let t=1;t<=14.001;t+=.05)d+=(t===1?'M':'L')+X(t).toFixed(1)+' '+Y(retention(t)).toFixed(1);
+  s+='<path d="'+d+'" fill="none" stroke="var(--wine)" stroke-width="3" stroke-linejoin="round"/>';
+  [1,...rev].forEach(r=>{s+='<circle cx="'+X(r)+'" cy="'+Y(1)+'" r="5" fill="'+(r===1?'var(--wine)':'var(--gold)')+'"/>';});
+  [8,14].forEach(dd=>{const v=retention(dd);s+='<circle cx="'+X(dd)+'" cy="'+Y(v)+'" r="6" fill="var(--white)" stroke="var(--wine)" stroke-width="2.5"/>'+T(X(dd)-9,Math.max(Tp+12,Y(v)-10),Math.round(v*100)+'%','end','k');});return s;});
 function spacing(){$('days').innerHTML='<button disabled>Day 1</button>'+[2,3,4,5,6,7].map(d=>'<button data-d="'+d+'" class="'+(rev.has(d)?'on':'')+'" aria-pressed="'+rev.has(d)+'">Day '+d+'</button>').join('');
-  $('days').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;rev.has(d)?rev.delete(d):rev.add(d);document.querySelectorAll('[data-group="spaceP"] .pill').forEach(x=>x.classList.remove('active'));spacing();mark('retrieval');});
-  curveFig();$('examVal').textContent=Math.round(retention(8)*100)+'%';$('laterVal').textContent=Math.round(retention(14)*100)+'%';}
+  $('days').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;rev.has(d)?rev.delete(d):rev.add(d);document.querySelectorAll('[data-group="spaceP"] .pill').forEach(x=>x.classList.remove('active'));spacing();mark('retrieval');});
+  curveFig();$('examVal').textContent=Math.round(retention(8)*100)+'%';$('laterVal').textContent=Math.round(retention(14)*100)+'%';}
 pills('spaceP',b=>{rev=new Set(b.dataset.p?b.dataset.p.split(',').map(Number):[]);spacing();mark('retrieval');});
 spacing();
 
@@ -651,7 +720,7 @@ let q=cards.map((_,i)=>i),known=new Set();
 function card(){const c=cards[q[0]];$('flashcard').className='flash';$('flashcard').innerHTML='<small>Card '+(q[0]+1)+' of '+cards.length+' · '+known.size+' known</small>'+c[0];$('revealFlash').hidden=false;$('gotFlash').hidden=true;$('missFlash').hidden=true;$('flashFeedback').textContent='Say or write your answer before revealing.';}
 $('revealFlash').onclick=()=>{$('flashcard').className='flash revealed';$('flashcard').innerHTML='<small>Answer</small>'+cards[q[0]][1];$('revealFlash').hidden=true;$('gotFlash').hidden=false;$('missFlash').hidden=false;$('flashFeedback').textContent='Be honest: what did you leave out?';mark('retrieval');};
 $('gotFlash').onclick=()=>{known.add(q[0]);if(known.size===cards.length){$('flashcard').className='flash revealed';$('flashcard').innerHTML='<small>Deck complete</small>You recalled all '+cards.length+' cards. Come back in two days and run it again; spacing is what makes it last.';$('gotFlash').hidden=true;$('missFlash').hidden=true;$('revealFlash').hidden=true;$('flashFeedback').innerHTML='<button class="reset" id="againFlash">Start the deck over</button>';$('againFlash').onclick=()=>{known.clear();q=cards.map((_,i)=>i);card();};return;}
-  do{q.push(q.shift());}while(known.has(q[0]));card();};
+  do{q.push(q.shift());}while(known.has(q[0]));card();};
 $('missFlash').onclick=()=>{known.delete(q[0]);const i=q.shift();q.splice(Math.min(2,q.length),0,i);card();};
 card();
 
@@ -659,13 +728,13 @@ card();
 let aro=35,peak=38;
 const perf=v=>Math.max(0,1-((v-peak)/Math.max(peak,100-peak))**2);
 const arFig=fig('arFig',190,(W,H)=>{const L=30,R=W-14,Tp=24,B=H-34,X=v=>L+v/100*(R-L),Y=p=>B-p*(B-Tp);let s='';
-  s+='<rect x="'+X(Math.max(0,peak-20))+'" y="'+(Tp-14)+'" width="'+(X(Math.min(100,peak+20))-X(Math.max(0,peak-20)))+'" height="'+(B-Tp+14)+'" fill="var(--green2)"/>'+T(X(peak),Tp-2,'working zone','middle','k');
-  let d='';for(let v=0;v<=100;v+=2)d+=(v?'L':'M')+X(v).toFixed(1)+' '+Y(perf(v)).toFixed(1);
-  s+='<path d="'+d+'" fill="none" stroke="var(--green)" stroke-width="4"/><line x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'" stroke="var(--line)"/>';
-  s+=T(L,H-10,'Low arousal')+T(R,H-10,'High arousal','end')+'<text x="14" y="'+((Tp+B)/2)+'" transform="rotate(-90 14 '+((Tp+B)/2)+')" text-anchor="middle">Performance</text>';
-  s+='<circle cx="'+X(aro)+'" cy="'+Y(perf(aro))+'" r="9" fill="var(--wine)" stroke="var(--white)" stroke-width="3"/>';return s;});
+  s+='<rect x="'+X(Math.max(0,peak-20))+'" y="'+(Tp-14)+'" width="'+(X(Math.min(100,peak+20))-X(Math.max(0,peak-20)))+'" height="'+(B-Tp+14)+'" fill="var(--green2)"/>'+T(X(peak),Tp-2,'working zone','middle','k');
+  let d='';for(let v=0;v<=100;v+=2)d+=(v?'L':'M')+X(v).toFixed(1)+' '+Y(perf(v)).toFixed(1);
+  s+='<path d="'+d+'" fill="none" stroke="var(--green)" stroke-width="4"/><line x1="'+L+'" x2="'+R+'" y1="'+B+'" y2="'+B+'" stroke="var(--line)"/>';
+  s+=T(L,H-10,'Low arousal')+T(R,H-10,'High arousal','end')+'<text x="14" y="'+((Tp+B)/2)+'" transform="rotate(-90 14 '+((Tp+B)/2)+')" text-anchor="middle">Performance</text>';
+  s+='<circle cx="'+X(aro)+'" cy="'+Y(perf(aro))+'" r="9" fill="var(--wine)" stroke="var(--white)" stroke-width="3"/>';return s;});
 function arousal(){$('arousalValue').textContent=aro+' / 100';arFig();const hard=peak<50;
-  $('arousalFeedback').textContent=aro<peak-20?'Under-activated: attention drifts. Stand up, walk to Davis, or set a short timer to begin.':aro>peak+20?'Over-activated: high stress interferes with complex thinking and retrieval. Slow your breathing, cut distractions, and start with one manageable question.'+(hard?' Notice the drop comes sooner for a complex task.':''):'In your working zone: alert enough to focus.'+(hard?' For a complex task, this zone sits lower; you want calm focus, not adrenaline.':' A simple task tolerates more energy, so a little pressure helps here.');}
+  $('arousalFeedback').textContent=aro<peak-20?'Under-activated: attention drifts. Stand up, walk to Davis, or set a short timer to begin.':aro>peak+20?'Over-activated: high stress interferes with complex thinking and retrieval. Slow your breathing, cut distractions, and start with one manageable question.'+(hard?' Notice the drop comes sooner for a complex task.':''):'In your working zone: alert enough to focus.'+(hard?' For a complex task, this zone sits lower; you want calm focus, not adrenaline.':' A simple task tolerates more energy, so a little pressure helps here.');}
 $('arousalSlider').oninput=e=>{aro=+e.target.value;arousal();mark('arousal');};
 pills('task',b=>{peak=+b.dataset.task;arousal();mark('arousal');});arousal();
 
@@ -673,32 +742,34 @@ pills('task',b=>{peak=+b.dataset.task;arousal();mark('arousal');});arousal();
 const DAY=[['8:05','Walked across the quad to class',.1],['9:30','Slide 14 of the bio lecture',.15],['12:10','Lunch at Lenoir',.1],['14:00','Called on in seminar, and your mind went blank',.85],['16:45','Email: you won a research scholarship',.95],['21:00','Did laundry',.05]];
 let dayT=0;
 function dayList(){$('dayList').innerHTML=DAY.map(e=>{const s=dayT?Math.max(.04,Math.exp(-dayT*.25*(1-.85*e[2]))):1;return '<div class="dayrow" style="opacity:'+(.25+.75*s).toFixed(2)+'"><time>'+e[0]+'</time><span>'+e[1]+(e[2]>.5?'<em>emotional</em>':'')+'</span><div class="meter"><i style="width:'+Math.round(s*100)+'%;background:'+(e[2]>.5?'var(--gold)':'var(--green)')+'"></i></div></div>';}).join('');
-  $('blaNote').textContent=dayT===0?'Everything is still fresh. Now jump ahead.':dayT===7?'A week on, the routine moments are fading. The two emotional moments, good and bad, are still sharp: the BLA tagged them for stronger consolidation.':'A month on, the ordinary day is mostly gone, but the emotional moments remain. Vivid is not the same as accurate, though: details of strong memories can still drift. Illustrative.';}
+  $('blaNote').textContent=dayT===0?'Everything is still fresh. Now jump ahead.':dayT===7?'A week on, the routine moments are fading. The two emotional moments, good and bad, are still sharp: the BLA tagged them for stronger consolidation.':'A month on, the ordinary day is mostly gone, but the emotional moments remain. Vivid is not the same as accurate, though: details of strong memories can still drift. Illustrative.';}
 pills('bla',b=>{dayT=+b.dataset.t;dayList();mark('bla');});dayList();
 
 /* U8 coping paths */
 const COPE={helpless:['Helpless',[62,58,55,53],'var(--muted)'],avoid:['Avoid',[62,63,59,61],'var(--gold)'],active:['Active coping',[62,70,76,81],'var(--green)']};let copeSel=null;
 const copeFig=fig('copeFig',210,(W,H)=>{const L=34,R=W-(W<420?70:116),Tp=14,B=H-30,X=i=>L+i/3*(R-L),Y=v=>B-(v-45)/45*(B-Tp);let s='';
-  [50,70,90].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v,'end');});
-  [0,1,2,3].forEach(i=>{s+=T(X(i),H-8,(W<420?'E':'Exam ')+(i+1),'middle');});
-  Object.keys(COPE).forEach(k=>{const [n,v,c]=COPE[k],on=copeSel===k,dim=copeSel&&!on;const d=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join('');
-    s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(on?4:2)+'" opacity="'+(dim?.3:1)+'"'+(on?' pathLength="1" class="drawn"':'')+'/>';
-    v.forEach((y,i)=>{if(on||i===3)s+='<circle cx="'+X(i)+'" cy="'+Y(y)+'" r="'+(on?5:3)+'" fill="'+c+'" opacity="'+(dim?.3:1)+'"/>';});
-    s+='<text x="'+(X(3)+10)+'" y="'+(Y(v[3])+4)+'" style="fill:'+(dim?'var(--muted)':c)+'" class="k">'+(W<420?n.split(' ')[0]:n)+'</text>';});
-  return s;});
+  [50,70,90].forEach(v=>{s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/>'+T(L-8,Y(v)+4,v,'end');});
+  [0,1,2,3].forEach(i=>{s+=T(X(i),H-8,(W<420?'E':'Exam ')+(i+1),'middle');});
+  Object.keys(COPE).forEach(k=>{const [n,v,c]=COPE[k],on=copeSel===k,dim=copeSel&&!on;const d=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join('');
+    s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(on?4:2)+'" opacity="'+(dim?.3:1)+'"'+(on?' pathLength="1" class="drawn"':'')+'/>';
+    v.forEach((y,i)=>{if(on||i===3)s+='<circle cx="'+X(i)+'" cy="'+Y(y)+'" r="'+(on?5:3)+'" fill="'+c+'" opacity="'+(dim?.3:1)+'"/>';});
+    s+='<text x="'+(X(3)+10)+'" y="'+(Y(v[3])+4)+'" style="fill:'+(dim?'var(--muted)':c)+'" class="k">'+(W<420?n.split(' ')[0]:n)+'</text>';});
+  return s;});
 document.querySelectorAll('[data-quiz="coping"] .answer').forEach(b=>b.addEventListener('click',()=>{copeSel=b.dataset.choice;copeFig();}));
 
 /* plan */
 const MOVES=[['retrieval','Replace one rereading session with a closed-notes self-test.','Unit 7 · retrieval','Use 10 minutes of closed-notes recall after reviewing a topic.'],['spacing','Spread one topic across three shorter sessions.','Unit 7 · consolidation','Review one topic on three separate days instead of one long cram.'],['sleep','Set a stop time and protect sleep before an exam.','Unit 7 · consolidation','Pick a stop time the night before your exam and keep it.'],['interleave','Mix two problem types and explain how they differ.','Unit 6 · transfer','Mix two problem types and write down the clue that tells you which method fits.'],['reward','Set a predictable reward after a focused study block.','Unit 5 · reinforcement','Finish a short, defined study block, then take a planned reward break.'],['phone','Put your phone out of reach for one study sprint.','Unit 5 · reinforcement','Put your phone in another room for one focused sprint.'],['office','Bring one specific question to office hours.','Unit 8 · active coping','Bring one missed question and one specific question to office hours.'],['calm','Use a short reset routine when stress feels too high.','Unit 8 · arousal','When stress spikes, slow your exhale, cut distractions, and start one manageable task.']];
 $('planOptions').innerHTML=MOVES.map(m=>'<label class="opt"><input type="checkbox" value="'+m[0]+'"'+(S.plan.includes(m[0])?' checked':'')+'><span>'+m[1]+'<small>'+m[2]+'</small></span></label>').join('');
-function plan(){const sel=MOVES.filter(m=>S.plan.includes(m[0]));$('planList').innerHTML=sel.length?sel.map(m=>'<li>'+m[3]+'</li>').join(''):'<li class="empty">Choose one or two moves above to get started.</li>';$('copyPlan').hidden=!sel.length;$('copyStatus').textContent='';}
+function plan(){const sel=MOVES.filter(m=>S.plan.includes(m[0]));$('planList').innerHTML=sel.length?sel.map(m=>'<li>'+m[3]+'</li>').join(''):'<li class="empty">Choose one or two moves above to get started.</li>';
+  const notes=Object.entries(S.notes).filter(([id,value])=>LABS[id]&&value);$('fieldNotes').innerHTML='';notes.forEach(([id,value])=>{const li=document.createElement('li');li.textContent='Unit '+id.slice(1)+': '+value;$('fieldNotes').appendChild(li);});if(!notes.length){const li=document.createElement('li');li.className='empty';li.textContent='Finish a chapter exercise to add a move from your own week.';$('fieldNotes').appendChild(li);}
+  $('copyPlan').hidden=!(sel.length||notes.length);$('copyStatus').textContent='';}
 $('planOptions').onchange=()=>{S.plan=[...$('planOptions').querySelectorAll('input:checked')].map(x=>x.value);save();plan();if(S.plan.length)mark('plan');};
-$('copyPlan').onclick=async()=>{const t='My First-Year Playbook\n'+MOVES.filter(m=>S.plan.includes(m[0])).map((m,i)=>(i+1)+'. '+m[3]).join('\n');try{await navigator.clipboard.writeText(t);$('copyStatus').textContent='Copied. Paste it into your notes or calendar.';}catch(e){$('copyStatus').textContent='Copy is blocked here; select the plan text to copy it.';}};
+$('copyPlan').onclick=async()=>{const chosen=MOVES.filter(m=>S.plan.includes(m[0])).map(m=>m[3]);const notes=Object.entries(S.notes).filter(([id,value])=>LABS[id]&&value).map(([id,value])=>'Unit '+id.slice(1)+': '+value);const t='My First-Year Playbook\n'+chosen.concat(notes).map((line,i)=>(i+1)+'. '+line).join('\n');try{await navigator.clipboard.writeText(t);$('copyStatus').textContent='Copied. Paste it into your notes or calendar.';}catch(e){$('copyStatus').textContent='Copy is blocked here; select the plan text to copy it.';}};
 plan();
 
 /* challenge */
 const QS=[
- {q:'You keep checking Canvas because sometimes a new grade or announcement appears. Which schedule describes that unpredictable payoff?',o:['Fixed interval','Variable ratio','Fixed ratio','Continuous reinforcement'],a:1,why:'A variable-ratio schedule rewards after an unpredictable number of responses, so the next check might reveal something new.',u:'u5'},
+ {q:'In a practice app, a bonus arrives after an unpredictable number of completed questions. Which schedule fits?',o:['Fixed interval','Variable ratio','Fixed ratio','Continuous reinforcement'],a:1,why:'The number of responses before a bonus changes, which defines a variable-ratio schedule.',u:'u5'},
  {q:'You were certain your answer was right, but the feedback says it\'s wrong. What learning opportunity does this create?',o:['Prediction error','Habituation','Consolidation failure','Stimulus generalization'],a:0,why:'The mismatch between expectation and outcome is a prediction error, and confident misses are often corrected especially well.',u:'u5'},
  {q:'You practiced one type of statistics problem but can\'t identify the method on a mixed exam. What should you add?',o:['More highlighting','Repeat the same set again','Interleave problem types and name the relevant clues','Study with louder music'],a:2,why:'Mixed practice builds discrimination: learning which features matter and which method fits each new problem.',u:'u6'},
  {q:'Which of these is an episodic memory?',o:['Knowing that Chapel Hill is in North Carolina','Remembering your move-in day and who helped carry boxes','Knowing what "consolidation" means','Knowing how many units are in the course'],a:1,why:'Episodic memories are personally experienced events tied to a time and place. The others are semantic facts.',u:'u7'},
@@ -708,36 +779,37 @@ const QS=[
  {q:'After a disappointing first exam, which response reflects active coping?',o:['Decide the subject is impossible','Avoid the next assignment','Identify one controllable change and test it','Assume the next exam will be easier'],a:2,why:'Active coping focuses on what you can control, like reviewing errors, asking for help, or changing a strategy.',u:'u8'}];
 let qi=0,log=[];
 function quiz(){
-  const bar='<div class="qbar">'+QS.map((_,i)=>'<i class="'+(log[i]!==undefined?(log[i]?'ok':'no'):i===qi?'now':'')+'"></i>').join('')+'</div>';
-  if(qi>=QS.length){const s=log.filter(Boolean).length,miss=[...new Set(QS.filter((_,i)=>!log[i]).map(x=>x.u))];
-    $('quiz').innerHTML='<div class="qtop"><span>Challenge complete</span><span>'+s+' correct</span></div>'+bar+'<div class="score">'+s+' / '+QS.length+'</div><p class="qfb">'+(s>=7?'Strong work. Try explaining each concept out loud without looking, then retake this in a few days.':'Use your misses as a study guide, then retake the challenge in two days.')+'</p>'+(miss.length?'<p class="qfb">Review: '+miss.map(u=>{const t=TABS.find(x=>x.id===u);return '<a href="#'+u+'" data-go="'+u+'">'+t.num+' · '+t.title+'</a>';}).join(', ')+'</p>':'')+'<button class="btn" id="qAgain">Try again</button>';
-    $('qAgain').onclick=()=>{qi=0;log=[];quiz();};return;}
-  const Q=QS[qi];
-  $('quiz').innerHTML='<div class="qtop"><span>Question '+(qi+1)+' of '+QS.length+'</span><span>'+log.filter(Boolean).length+' correct</span></div>'+bar+'<div class="qq">'+Q.q+'</div><div class="qopts">'+Q.o.map((o,i)=>'<button data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="qfb" aria-live="polite" id="qfb"></div><button class="btn" id="qNext" hidden></button>';
-  $('quiz').querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>{const pick=+b.dataset.i,ok=pick===Q.a;log[qi]=ok;
-    $('quiz').querySelectorAll('.qopts button').forEach((x,i)=>{x.disabled=true;if(i===Q.a)x.classList.add('ok');else if(i===pick)x.classList.add('no');});
-    $('qfb').innerHTML=(ok?'<b>Correct.</b> ':'<b>Not quite.</b> ')+Q.why;$('qNext').textContent=qi===QS.length-1?'See my results':'Next question';$('qNext').hidden=false;$('qNext').focus({preventScroll:true});mark('quiz');
-    $('qNext').onclick=()=>{qi++;quiz();};});
+  const bar='<div class="qbar">'+QS.map((_,i)=>'<i class="'+(log[i]!==undefined?(log[i]?'ok':'no'):i===qi?'now':'')+'"></i>').join('')+'</div>';
+  if(qi>=QS.length){mark('quiz');const s=log.filter(Boolean).length,miss=[...new Set(QS.filter((_,i)=>!log[i]).map(x=>x.u))];
+    $('quiz').innerHTML='<div class="qtop"><span>Challenge complete</span><span>'+s+' correct</span></div>'+bar+'<div class="score">'+s+' / '+QS.length+'</div><p class="qfb">'+(s>=7?'Strong work. Try explaining each concept out loud without looking, then retake this in a few days.':'Use your misses as a study guide, then retake the challenge in two days.')+'</p>'+(miss.length?'<p class="qfb">Review: '+miss.map(u=>{const t=TABS.find(x=>x.id===u);return '<a href="#'+u+'" data-go="'+u+'">'+t.num+' · '+t.title+'</a>';}).join(', ')+'</p>':'')+'<button class="btn" id="qAgain">Try again</button>';
+    $('qAgain').onclick=()=>{qi=0;log=[];quiz();};return;}
+  const Q=QS[qi];
+  $('quiz').innerHTML='<div class="qtop"><span>Question '+(qi+1)+' of '+QS.length+'</span><span>'+log.filter(Boolean).length+' correct</span></div>'+bar+'<div class="qq">'+Q.q+'</div><div class="qopts">'+Q.o.map((o,i)=>'<button data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join('')+'</div><div class="qfb" aria-live="polite" id="qfb"></div><button class="btn" id="qNext" hidden></button>';
+  $('quiz').querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>{const pick=+b.dataset.i,ok=pick===Q.a;log[qi]=ok;
+    $('quiz').querySelectorAll('.qopts button').forEach((x,i)=>{x.disabled=true;if(i===Q.a)x.classList.add('ok');else if(i===pick)x.classList.add('no');});
+    $('qfb').innerHTML=(ok?'<b>Correct.</b> ':'<b>Not quite.</b> ')+Q.why;$('qNext').textContent=qi===QS.length-1?'See my results':'Next question';$('qNext').hidden=false;$('qNext').focus({preventScroll:true});
+    $('qNext').onclick=()=>{qi++;quiz();};});
 }
 quiz();
 
 /* sources */
 const doi=d=>' <a href="https://doi.org/'+d+'" target="_blank" rel="noopener">DOI</a>';
-const SRC=[['Reinforcement schedules','5','Predictable study rewards vs. unpredictable phone checks.','Ferster & Skinner (1957), <i>Schedules of Reinforcement</i>. Add: Unit 5 lecture/slides.'],
-['Prediction error','5','Commit to an answer before feedback and see why a mismatch updates learning.','Schultz, Dayan & Montague (1997), "A neural substrate of prediction and reward." <i>Science</i>, 275, 1593–1599.'+doi('10.1126/science.275.5306.1593')+' Add: Unit 5 lecture/slides.'],
-['Generalization & discrimination','6','Blocked same-type problems vs. mixed practice and choosing relevant clues.','Rohrer & Taylor (2007), "The shuffling of mathematics problems improves learning." <i>Instructional Science</i>, 35, 481–498.'+doi('10.1007/s11251-007-9015-8')+' Add: Unit 6 lecture/slides.'],
-['Concept formation','6','Pick the example that fits episodic memory and name the defining feature.','Rosch (1978), "Principles of categorization," in <i>Cognition and Categorization</i>, 27–48. Add the Unit 6 lecture reference if discussed in class.'],
-['Encoding; episodic & semantic memory','7','New-classmate scenario comparing repetition with meaningful, episodic connections.','Craik & Lockhart (1972), "Levels of processing." <i>Journal of Verbal Learning and Verbal Behavior</i>, 11, 671–684.'+doi('10.1016/S0022-5371(72)80001-X')+' Add: Unit 7 lecture/slides.'],
-['Consolidation & sleep','7','All-nighter vs. protected sleep; values are illustrative.','Diekelmann & Born (2010), "The memory function of sleep." <i>Nature Reviews Neuroscience</i>, 11, 114–126.'+doi('10.1038/nrn2762')+' Add: Unit 7 lecture/slides.'],
-['Retrieval practice','7','Flashcards that require recall before reveal, with missed cards returning sooner.','Roediger & Karpicke (2006), "Test-enhanced learning." <i>Psychological Science</i>, 17, 249–255.'+doi('10.1111/j.1467-9280.2006.01693.x')+' Add: Unit 7 lecture/slides.'],
-['Reconsolidation','7','Reactivated memories can become temporarily modifiable, with a caveat against overgeneralizing.','Nader, Schafe & LeDoux (2000), "Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval." <i>Nature</i>, 406, 722–726.'+doi('10.1038/35021052')+' Add: Unit 7 lecture/slides.'],
-['Arousal, stress & attention','8','Arousal slider on an inverted-U curve with different resets.','Yerkes & Dodson (1908), "The relation of strength of stimulus to rapidity of habit-formation." <i>Journal of Comparative Neurology and Psychology</i>, 18, 459–482. Add: Unit 8 lecture/slides.'],
-['BLA & emotional memory','8','Which moment gets a memory boost, without implying perfect memory.','McGaugh (2004), "The amygdala modulates the consolidation of memories of emotionally arousing experiences." <i>Annual Review of Neuroscience</i>, 27, 1–28.'+doi('10.1146/annurev.neuro.27.070203.144157')+' Add: Unit 8 lecture/slides.'],
-['Learned helplessness, active coping & PFC','8','A low exam grade branching into helplessness, avoidance or a controllable next step.','Maier & Seligman (2016), "Learned helplessness at fifty: Insights from neuroscience." <i>Psychological Review</i>, 123, 349–367.'+doi('10.1037/rev0000033')+' Add: Unit 8 lecture/slides.']];
+const SRC=[
+['Reinforcement schedules','5','Contrast response-count and time-based rewards, then choose a planned study break.','NSCI 222, Unit 5, Lecture 3, “Dopamine and Schedules of Behavior,” PDF pp. 80–86.'],
+['Prediction error','5','Predict an answer before feedback; compare expectation with outcome.','NSCI 222, Unit 5, Lecture 3, “Dopamine and Schedules of Behavior,” PDF pp. 69–72.'],
+['Generalization & discrimination','6','Find the consequential clue across new-looking problems and separate similar cases.','NSCI 222, Unit 6, Lecture 1, PDF pp. 4–7; Lecture 2, PDF pp. 33–36. Mixed-practice extension: Rohrer & Taylor (2007).'+doi('10.1007/s11251-007-9015-8')],
+['Concept formation','6','Identify the shared features of examples instead of memorizing one surface form.','NSCI 222, Unit 6, Lecture 3, “Category Learning, Bias, & the Hippocampus,” PDF pp. 80–83.'],
+['Encoding; episodic & semantic memory','7','Connect a new name to meaning and an event rather than relying on exposure.','NSCI 222, Unit 7, Lecture 1, “Foundations of Memory Systems,” PDF pp. 11–16.'],
+['Consolidation & sleep','7','Compare a night of protected sleep with an all-nighter; numbers are illustrative.','NSCI 222, Unit 7, Lecture 3, “Consolidation, Reconsolidation, & Sleep,” PDF pp. 78–81.'],
+['Retrieval practice','7','Recall before revealing flashcard answers and revisit missed items.','NSCI 222, Unit 7, Lecture 1, PDF pp. 15–16; Roediger & Karpicke (2006).'+doi('10.1111/j.1467-9280.2006.01693.x')],
+['Reconsolidation','7','Explain the limited claim that reactivation can make some memories modifiable.','NSCI 222, Unit 7, Lecture 3, PDF pp. 67–71.'],
+['Arousal, stress & attention','8','Use a schematic arousal curve and choose a brief task-focused reset.','NSCI 222, Unit 8, Lecture 1, PDF pp. 8–9; Lecture 2, PDF pp. 49–53. Curve based on Yerkes & Dodson (1908).'],
+['BLA & emotional memory','8','Separate stronger memory for an emotional event from perfect recall.','NSCI 222, Unit 8, Lecture 2, “Neurobiology of Emotion & Learning,” PDF pp. 47–53.'],
+['Learned helplessness & active coping','8','Respond to a poor exam result with a specific, controllable next action.','NSCI 222, Unit 8, Lecture 3, “Clinical Applications of Emotional Memory,” PDF pp. 81–82. PFC mechanism: Maier & Seligman (2016).'+doi('10.1037/rev0000033')]];
 $('srcBody').innerHTML=SRC.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');
 
 /* reset */
-$('resetProgress').onclick=()=>{S={seen:[],plan:[],profile:null};save();$('profileResult').hidden=true;$('planOptions').querySelectorAll('input').forEach(x=>x.checked=false);plan();qi=0;log=[];quiz();known.clear();q=cards.map((_,i)=>i);card();document.querySelectorAll('[data-quiz]').forEach(g=>{g.querySelectorAll('.answer').forEach(x=>x.classList.remove('ok','no'));g.nextElementSibling.textContent='';});sortReset();methodReset();paint();};
+$('resetProgress').onclick=()=>{S={seen:[],plan:[],profile:null,notes:{}};save();$('profileResult').hidden=true;$('planOptions').querySelectorAll('input').forEach(x=>x.checked=false);plan();Object.keys(LABS).forEach(lab);qi=0;log=[];quiz();known.clear();q=cards.map((_,i)=>i);card();document.querySelectorAll('[data-quiz]').forEach(g=>{g.querySelectorAll('.answer').forEach(x=>x.classList.remove('ok','no'));g.nextElementSibling.textContent='';});sortReset();methodReset();paint();};
 
 paint();
 show(location.hash.slice(1)||'start');
